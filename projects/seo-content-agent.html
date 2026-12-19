@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Content Agent · Generative AI content system with LLM evaluation and MCP · Luna Yue</title>
+<meta name="description" content="Case study by Luna Yue: a generative AI system for SEO blogs, image and video generation through MCP tools, multichannel publishing, and marketing attribution, with a deterministic evaluation layer that checks every draft before LLM review.">
+<link rel="canonical" href="https://lunayue369.github.io/projects/seo-content-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SEO Content Agent · Luna Yue">
+<meta property="og:description" content="Generative AI for SEO content: deterministic LLM evaluation, MCP media tools, multichannel publishing, marketing attribution. 2 posts/day, 90%+ less production time per post.">
+<meta property="og:url" content="https://lunayue369.github.io/projects/seo-content-agent.html">
+<meta property="og:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luna Yue, AI Engineer: agentic AI systems for business automation and real-time voice AI">
+<meta property="og:site_name" content="Luna Yue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta name="theme-color" content="#07050f">
+<link rel="stylesheet" href="../style.css?v=41">
+</head>
+<body class="case">
+<div id="progress"></div>
+<div class="cloud pink c1" aria-hidden="true"></div>
+<div class="cloud violet c2" aria-hidden="true"></div>
+<div class="cloud violet c3" aria-hidden="true"></div>
+<div class="cloud pink c4" aria-hidden="true"></div>
+<div class="cloud pink c5" aria-hidden="true"></div>
+<div class="cloud violet c6" aria-hidden="true"></div>
+<div class="cloud pink c7" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="../">Luna Yue</a>
+    <nav aria-label="Sections">
+      <a href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<nav class="case-nav" aria-label="On this page">
+  <div class="wrap">
+    <a class="all" href="../#work">All projects</a>
+    <a href="#overview">Overview</a><a href="#challenges">Challenges</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#media">Media</a><a href="#publishing">Publishing</a><a href="#attribution">Attribution</a><a href="#decisions">Decisions</a><a href="#impact">Impact</a><a href="#repo">Repository</a>
+  </div>
+</nav>
+<div class="wrap narrow prose">
+
+  <section class="case-hero" id="overview">
+    <p class="kicker reveal"><span>Case study</span><span>Marketing agent</span></p>
+    <h1 class="reveal">SEO <span class="grad">Content Agent</span></h1>
+    <p class="label reveal"><a href="#overview">Overview</a></p>
+
+    <h3 class="reveal">Context</h3>
+    <p class="reveal">Small businesses need a repeatable process for researching, producing, reviewing, and publishing useful content. LLM-generated drafts reduce the writing effort but introduce quality-control problems: keyword-stuffed headings, fields over their length limits, prices that are not in the catalog, and claims the business cannot make.</p>
+
+    <h3 class="reveal">What I built</h3>
+    <p class="reveal">I engineered a <strong>generative AI system</strong> for <strong>SEO blogs</strong>, <strong>image and video generation</strong>, <strong>multichannel publishing</strong>, and <strong>marketing attribution</strong>. It researches topics from search suggestions and retrieved reference pages, writes each post from business-specific brand guidelines, evaluates the draft with deterministic checks before an LLM review, and generates media through <strong>MCP</strong> tools. It publishes the article to WordPress, sends the derived email and social post through their channels, and tags inquiries with article and channel information when attribution data is available. The system is multi-tenant and is operated from Slack.</p>
+
+    <h3 class="reveal">Outcome</h3>
+    <p class="reveal">The system publishes <strong>2 posts per day</strong> on schedule and cuts production time per post by <strong>90%+</strong>. Content contributed to <strong>50%+ of inquiry growth</strong>.</p>
+    <ul class="stats reveal">
+      <li><strong data-count="90" data-suffix="%+">90%+</strong>less production time per post</li>
+      <li><strong data-count="2">2</strong>posts per day on schedule</li>
+      <li><strong data-count="50" data-suffix="%+">50%+</strong>of inquiry growth attributed to content</li>
+      <li><strong data-count="15">15</strong>deterministic checks per draft</li>
+    </ul>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/seo-content-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="challenges">
+    <p class="label reveal"><a href="#challenges">Challenges &amp; solutions</a></p>
+    <h2 class="reveal">Engineering challenges and how the system solves them</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Topics should be informed by observable search interest.</strong> A topic chosen by the model reflects what the model finds plausible. <span class="fix"><b>Solution</b> Code collects search autocomplete suggestions, and an LLM selects a topic using those suggestions and the recent publishing history.</span></li>
+      <li class="reveal"><strong>An LLM reviewer alone may overlook measurable defects.</strong> A draft can stuff the keyword into every heading or exceed a configured length, and still be reported as compliant. <span class="fix"><b>Solution</b> Fifteen deterministic checks run on every draft before the LLM review, and the reviewer's score counts only when the hard checks pass.</span></li>
+      <li class="reveal"><strong>Unsupported prices and prohibited claims create business risk.</strong> A model can state a price that is not in the catalog or use language the business must avoid. <span class="fix"><b>Solution</b> Catalog retrieval grounds pricing, a numeric price check rejects values absent from the catalog, and configured claim patterns flag prohibited language.</span></li>
+      <li class="reveal"><strong>A full rewrite is an expensive way to fix a small defect.</strong> <span class="fix"><b>Solution</b> Code repairs what code can repair, and defects limited to headings go to a small model that receives only the headings.</span></li>
+      <li class="reveal"><strong>Media production is a separate workflow.</strong> Images and short videos are produced in other tools, with prompts rewritten by hand each time. <span class="fix"><b>Solution</b> Image and video generation are exposed as MCP tools that both the content pipeline and the team's chat assistants call.</span></li>
+      <li class="reveal"><strong>One article has to serve several channels.</strong> <span class="fix"><b>Solution</b> An email and a social caption are derived from the finished article and validated with the checks that apply to each format, then published to their channels together with the article.</span></li>
+      <li class="reveal"><strong>Content without attribution cannot be evaluated.</strong> <span class="fix"><b>Solution</b> Campaign parameters are captured on arrival, and captured attribution data is attached to the corresponding inquiry and sales notification.</span></li>
+      <li class="reveal"><strong>Duplicate triggers and overlapping publish attempts must be controlled.</strong> Slack retries events, and a manual click can coincide with a scheduled run. <span class="fix"><b>Solution</b> Events are deduplicated by ID, each confirmed generation request is protected against duplicate execution, and publishing takes a lease-based claim.</span></li>
+    </ol>
+  </section>
+
+  <section id="architecture">
+    <p class="label reveal"><a href="#architecture">Architecture</a></p>
+    <h2 class="reveal">One workflow from topic to attributed inquiry</h2>
+    <p class="reveal">The workflow is orchestrated in Python and runs in two modes that share one review loop. In auto mode, the system selects the topic and runs on a schedule or on command. In chat mode, a team member describes what they want in a Slack thread, and an explicit session state machine gathers a creative brief and waits for confirmation before generating. Six LLM roles (researcher, copywriter, reviewer, artist, conversation, and heading fixer) are steps of this one pipeline with fixed hand-offs.</p>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 1260" role="img" aria-labelledby="dg-content-title dg-content-desc"><title id="dg-content-title">Production content pipeline</title><desc id="dg-content-desc">In auto mode code collects search suggestions and a language model selects a topic. In chat mode a person gives and confirms a brief. The model retrieves and summarizes reference pages, code retrieves catalog records, and the model writes the article. Code repairs the draft and runs fifteen deterministic checks. A hard failure goes to a rewrite with the exact findings. When the hard checks pass, the model reviews and scores the draft, and a low score also goes to a rewrite, for a bounded number of rounds. A targeted heading fix is rechecked or rolled back. An email and a social caption are derived and checked, images and video are generated through MCP tools, and a result card with a preview is posted to Slack. The article is published to WordPress, email and social channels on a publish click or on a schedule, and attribution is recorded through UTM parameters, inquiry tags and GA4 lead events.</desc><defs><marker id="tip-dg-content" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n code"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">Auto mode: collect</tspan><tspan x="320" dy="1.25em">search suggestions</tspan></text></g><g class="n llm"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="0.35em">Select a topic</tspan></text></g><g class="n llm"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">Research: retrieve and</tspan><tspan x="320" dy="1.25em">summarize reference pages</tspan></text></g><g class="n code"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="0.35em">Retrieve catalog records</tspan></text></g><g class="n llm"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="0.35em">Write the article</tspan></text></g><g class="n code"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">Repair, then run 15</tspan><tspan x="320" dy="1.25em">deterministic checks</tspan></text></g><g class="n llm"><rect x="190" y="610" width="260" height="58" rx="14"/><text x="320" y="639" text-anchor="middle"><tspan x="320" dy="0.35em">Review and score</tspan></text></g><g class="n both"><rect x="190" y="700" width="260" height="58" rx="14"/><text x="320" y="729" text-anchor="middle"><tspan x="320" dy="-0.25em">Targeted heading fix,</tspan><tspan x="320" dy="1.25em">rechecked or rolled back</tspan></text></g><g class="n llm"><rect x="190" y="790" width="260" height="58" rx="14"/><text x="320" y="819" text-anchor="middle"><tspan x="320" dy="-0.25em">Derive email and social,</tspan><tspan x="320" dy="1.25em">applicable checks</tspan></text></g><g class="n both"><rect x="190" y="880" width="260" height="58" rx="14"/><text x="320" y="909" text-anchor="middle"><tspan x="320" dy="-0.25em">Image prompts, then MCP</tspan><tspan x="320" dy="1.25em">image and video tools</tspan></text></g><g class="n human"><rect x="190" y="970" width="260" height="58" rx="14"/><text x="320" y="999" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ Result card and</tspan><tspan x="320" dy="1.25em">preview in Slack</tspan></text></g><g class="n code"><rect x="190" y="1060" width="260" height="58" rx="14"/><text x="320" y="1089" text-anchor="middle"><tspan x="320" dy="-0.25em">Publish: WordPress,</tspan><tspan x="320" dy="1.25em">email, and social</tspan></text></g><g class="n data"><rect x="190" y="1150" width="260" height="58" rx="14"/><text x="320" y="1179" text-anchor="middle"><tspan x="320" dy="-0.25em">Attribution: UTM, inquiry</tspan><tspan x="320" dy="1.25em">tags, GA4 lead events</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 488 V516" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 578 V606" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 668 V696" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 758 V786" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 848 V876" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 938 V966" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 1028 V1056" marker-end="url(#tip-dg-content)"/><path class="a " d="M320 1118 V1146" marker-end="url(#tip-dg-content)"/><text class="t" x="330" y="600" text-anchor="start">pass</text><text class="t" x="330" y="1050" text-anchor="start">publish click, or schedule</text><g class="n human"><rect x="580" y="70" width="260" height="58" rx="14"/><text x="710" y="99" text-anchor="middle"><tspan x="710" dy="-0.25em">⏸ Chat mode: gather</tspan><tspan x="710" dy="1.25em">and confirm the brief</tspan></text></g><path class="a " d="M710 128 V279 H454" marker-end="url(#tip-dg-content)"/><g class="n data"><rect x="580" y="340" width="260" height="58" rx="14"/><text x="710" y="369" text-anchor="middle"><tspan x="710" dy="-0.25em">Per-business catalog,</tspan><tspan x="710" dy="1.25em">personas, and layouts</tspan></text></g><path class="a " d="M580 369 H454" marker-end="url(#tip-dg-content)"/><g class="n llm"><rect x="580" y="565" width="260" height="58" rx="14"/><text x="710" y="594" text-anchor="middle"><tspan x="710" dy="-0.25em">Rewrite with the</tspan><tspan x="710" dy="1.25em">exact findings</tspan></text></g><path class="a " d="M450 564 H520 V585 H576" marker-end="url(#tip-dg-content)"/><text class="t" x="458" y="594" text-anchor="start">hard failure</text><path class="a " d="M450 639 H520 V605 H576" marker-end="url(#tip-dg-content)"/><text class="t" x="458" y="631" text-anchor="start">low score</text><path class="a loop" d="M710 565 V534 H454" marker-end="url(#tip-dg-content)"/><text class="t" x="720" y="528" text-anchor="start">bounded rounds</text><g class="n data"><rect x="580" y="880" width="260" height="58" rx="14"/><text x="710" y="909" text-anchor="middle"><tspan x="710" dy="-0.25em">MCP media server, shared</tspan><tspan x="710" dy="1.25em">with chat assistants</tspan></text></g><path class="a " d="M450 909 H576" marker-end="url(#tip-dg-content)"/></svg>
+      <figcaption>The production workflow. If a hard failure persists after the last round, the result card flags it and no reviewer score is kept.</figcaption>
+    </figure>
+    <h3 class="reveal">Step by step</h3>
+    <ol class="timeline">
+      <li>The topic comes from search suggestions in auto mode, or from a confirmed brief in chat mode. <span class="wait">⏸ chat mode waits for a human</span></li>
+      <li>The researcher retrieves reference pages and summarizes them, and code retrieves the catalog records relevant to the topic.</li>
+      <li>The copywriter writes the article as structured JSON, following the business's persona and one of six content layouts.</li>
+      <li>Code repairs the draft and runs the checks. A hard failure or a low review score returns the draft for a rewrite, for a bounded number of rounds.</li>
+      <li>Targeted heading repairs are rechecked before the email and the social caption are derived. The artist role writes image prompts, and media is generated through the MCP tools.</li>
+      <li>A result card with the check results and a preview link is posted to Slack. On-demand runs are published to WordPress, email, and social with a click, and scheduled runs publish at their configured times. <span class="wait">⏸ on-demand runs wait for a human</span></li>
+    </ol>
+    <h3 class="reveal">Chat session state machine</h3>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 540" role="img" aria-labelledby="dg-session-title dg-session-desc"><title id="dg-session-title">Chat session state machine</title><desc id="dg-session-desc">A chat session moves from GATHERING to CONFIRMING to GENERATING to REVIEWING to DONE. From CONFIRMING a person can adjust the brief, which returns to GATHERING. From REVIEWING a requested change returns to GATHERING. A duplicate trigger for the same generation request is ignored.</desc><defs><marker id="tip-dg-session" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n llm"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">GATHERING:</tspan><tspan x="320" dy="1.25em">collect the brief</tspan></text></g><g class="n human"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ CONFIRMING:</tspan><tspan x="320" dy="1.25em">wait for confirmation</tspan></text></g><g class="n code"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">GENERATING:</tspan><tspan x="320" dy="1.25em">run the pipeline</tspan></text></g><g class="n human"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ REVIEWING: preview,</tspan><tspan x="320" dy="1.25em">request changes</tspan></text></g><g class="n data"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="-0.25em">DONE:</tspan><tspan x="320" dy="1.25em">publication confirmed</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-session)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-session)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-session)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-session)"/><text class="t" x="330" y="240" text-anchor="start">confirm</text><text class="t" x="330" y="420" text-anchor="start">publish</text><path class="a " d="M450 189 H520 V99 H454" marker-end="url(#tip-dg-session)"/><text class="t" x="530" y="148" text-anchor="start">adjust</text><path class="a loop" d="M190 369 H110 V99 H186" marker-end="url(#tip-dg-session)"/><text class="t" x="96" y="240" text-anchor="middle" transform="rotate(-90 96 240)">request a change</text><g class="n data"><rect x="580" y="250" width="260" height="58" rx="14"/><text x="710" y="279" text-anchor="middle"><tspan x="710" dy="-0.25em">A duplicate trigger for the</tspan><tspan x="710" dy="1.25em">same request is ignored</tspan></text></g><path class="a " d="M580 279 H454" marker-end="url(#tip-dg-session)"/></svg>
+      <figcaption>Chat-mode session states. A change request starts a new confirmed generation.</figcaption>
+    </figure>
+  </section>
+
+  <section id="evaluation">
+    <p class="label reveal"><a href="#evaluation">Evaluation layer</a></p>
+    <h2 class="reveal">Deterministic checks, catalog grounding, and LLM review</h2>
+    <p class="reveal">Three controls cover different kinds of defects and do not replace each other. Deterministic checks evaluate rules that can be verified in code, without an additional LLM call. Catalog grounding supplies catalog records to the writer and checks the prices in the result. LLM review scores what requires semantic judgment, such as relevance and readability. The deterministic checks also run in continuous integration on fixture drafts.</p>
+    <h3 class="reveal">Fifteen checks in two tiers</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Effect</th><th>Checks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hard, 7 checks</td><td>Triggers a rewrite and withholds the reviewer score</td><td>An <code>&lt;h1&gt;</code> in the body; an image tag not produced by the pipeline; image placeholders that do not match the planned slots; emoji; a match against prohibited claim patterns; a price value absent from the catalog; a banned brand term in a headline</td></tr>
+          <tr><td>Soft, 8 checks</td><td>Advice attached to the next rewrite</td><td>Excerpt length; number of H2 headings; phrases repeated across H2 headings; internal links; external links; primary keyword placement in the introduction; secondary keywords; a banned brand term in the body</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="reveal">How the review loop uses the tiers</h3>
+    <ol class="num">
+      <li class="reveal"><strong>A hard failure skips the LLM reviewer.</strong> The draft returns for a rewrite with the exact findings, which avoids a review call on a draft that would be rejected anyway.</li>
+      <li class="reveal"><strong>Soft findings are attached to the next rewrite.</strong> They do not trigger a rewrite on their own.</li>
+      <li class="reveal"><strong>The loop is bounded.</strong> If a hard failure persists after the last round, the result card in Slack flags the failed checks, and the draft carries no reviewer score.</li>
+      <li class="reveal"><strong>A score is associated with the version evaluated.</strong> After a targeted heading repair, the checks run again on the changed draft, and the repair is rolled back if the defect remains.</li>
+      <li class="reveal"><strong>Repair before rewrite.</strong> An over-long excerpt is trimmed at a word boundary by code, without another generation call.</li>
+    </ol>
+    <h3 class="reveal">Responsibilities</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Owner</th><th>Control</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Find topics</td><td><span class="who code">Code</span> + <span class="who llm">LLM</span></td><td>Suggestions are collected search queries; recent titles are supplied to the model</td></tr>
+          <tr><td>Write the article</td><td><span class="who llm">LLM</span></td><td>Per-business persona, layout, and catalog brief; output is JSON with fixed fields</td></tr>
+          <tr><td>Structure, lengths, links, placeholders</td><td><span class="who code">Code</span></td><td>Named checks with thresholds in configuration</td></tr>
+          <tr><td>Prices</td><td><span class="who code">Code</span></td><td>Numeric price validation rejects values absent from the catalog</td></tr>
+          <tr><td>Prohibited claims and brand terms</td><td><span class="who code">Code</span></td><td>Configured pattern lists; a brand term in a headline is a hard failure, in the body a soft one</td></tr>
+          <tr><td>Quality score</td><td><span class="who llm">LLM</span></td><td>Counts only when the hard checks pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="media">
+    <p class="label reveal"><a href="#media">Media generation</a></p>
+    <h2 class="reveal">Image and video generation as MCP tools</h2>
+    <p class="reveal">Media generation is implemented once, as an MCP server, and used by two kinds of client: the content pipeline and the chat assistants the team already uses.</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>generate_image</code></td><td>Synchronous. Returns the image, a system-hosted URL, and an image ID that can be passed back as a reference for image-to-image edits</td></tr>
+          <tr><td><code>submit_video</code></td><td>Asynchronous. Starts a video job and returns a job ID and a progress URL</td></tr>
+          <tr><td><code>get_video</code></td><td>Returns the status of a job, and the video when it is ready</td></tr>
+          <tr><td><code>list_brand_assets</code></td><td>Lists brand assets, which are also exposed as MCP resources</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="num">
+      <li class="reveal"><strong>Context engineering through tool descriptions and schemas.</strong> The tool description carries the prompt structure the video model expects, and the description and schema guide clients to provide self-contained generation prompts instead of references to the conversation.</li>
+      <li class="reveal"><strong>Reference-based image editing.</strong> Each image has an ID. A follow-up edit passes the ID as a reference, so iterative editing works even when the client does not return image content to the model.</li>
+      <li class="reveal"><strong>System-hosted results.</strong> The generation provider's URLs expire, so each result is stored and served from a system-hosted URL for subsequent access.</li>
+      <li class="reveal"><strong>Server-side credentials and quotas.</strong> Provider credentials stay on the server. Caller credentials and usage quotas are managed on the server, and the server checks a caller's quota before accepting a job and records completed usage.</li>
+      <li class="reveal"><strong>Images in an article.</strong> An uploaded photo can be used as it is, enhanced, or used as a reference for a new image. The remaining slots are generated from prompts written by the artist role.</li>
+    </ol>
+  </section>
+
+  <section id="publishing">
+    <p class="label reveal"><a href="#publishing">Multichannel publishing</a></p>
+    <h2 class="reveal">One article, several channels</h2>
+    <ol class="num">
+      <li class="reveal"><strong>WordPress.</strong> The article is published through the WordPress REST API with structured data (JSON-LD), a canonical URL, a table of contents, an FAQ section, and a featured image.</li>
+      <li class="reveal"><strong>Email and social.</strong> A channel-specific email and social post are generated from the finished article by a separate, low-cost model call, validated with the checks that apply to each format, and published to their channels together with the article.</li>
+      <li class="reveal"><strong>Scheduling.</strong> Per-business schedules persist across restarts and trigger the content workflow at the configured times each day.</li>
+      <li class="reveal"><strong>Publish claim.</strong> A lease-based publish claim prevents overlapping publish attempts for the same draft. The claim is released when a publish attempt fails, so the reviewer can retry.</li>
+    </ol>
+  </section>
+
+  <section id="attribution">
+    <p class="label reveal"><a href="#attribution">Marketing attribution</a></p>
+    <h2 class="reveal">From an article to an inquiry</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Capture.</strong> Each channel receives its own link with campaign parameters. When a visitor arrives, the parameters are captured and carried to the contact form.</li>
+      <li class="reveal"><strong>Tagging.</strong> Captured attribution data, the article and the channel, is attached to the corresponding inquiry and to the notification the sales team receives. An inquiry without attribution data is delivered untagged.</li>
+      <li class="reveal"><strong>Measurement.</strong> Google Analytics 4 lead events are segmented by article and source to measure content-attributed inquiries.</li>
+    </ol>
+  </section>
+
+  <section id="decisions">
+    <p class="label reveal"><a href="#decisions">Design decisions</a></p>
+    <h2 class="reveal">Decisions and trade-offs</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Deterministic checks before LLM review.</strong> Rules have to be written and maintained, but they avoid additional LLM calls, produce reproducible results under the same inputs and configuration, and run in continuous integration without API credentials.</li>
+      <li class="reveal"><strong>Severity tiers.</strong> Tiers add rule-classification work, but they keep minor formatting defects from becoming automatic rewrite triggers.</li>
+      <li class="reveal"><strong>Repair before rewrite.</strong> Local repairs cover fewer defect types, but they avoid an additional full-draft generation call that could introduce new defects.</li>
+      <li class="reveal"><strong>Minimal model input.</strong> The heading fixer and the channel deriver receive only what they need. Separate prompts and input-scope tests add work, but they reduce unnecessary context and restrict what each call can change.</li>
+      <li class="reveal"><strong>Task-based model routing.</strong> Roles request a task (write, review, headings), not a model. This adds a routing table, but supported model providers can be configured independently of role logic, and a business can override the model for any task.</li>
+      <li class="reveal"><strong>An explicit Python state machine.</strong> For this project's relatively linear content pipeline, an explicit Python state machine keeps dependencies minimal, at the cost of implementing persistence and idempotency directly.</li>
+      <li class="reveal"><strong>Configuration-driven multi-tenancy.</strong> Per-business configuration requires maintenance, but a new business that uses the existing features is added as a directory of configuration, personas, layouts, templates, and catalog, without changing the pipeline code.</li>
+      <li class="reveal"><strong>MCP for media generation.</strong> Running a server adds deployment and quota management, but one implementation serves both the pipeline and the team's chat assistants, and provider credentials stay on the server.</li>
+    </ol>
+  </section>
+
+  <section id="impact">
+    <p class="label reveal"><a href="#impact">Impact &amp; reliability</a></p>
+    <h2 class="reveal">Business impact, content quality, engineering quality</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Business impact: 2 posts per day on schedule, 90%+ less production time per post, and 50%+ of inquiry growth attributed to content.</strong> Research, writing, media, formatting, and publishing run as one workflow. The team reviews a preview and publishes.</li>
+      <li class="reveal"><strong>Content quality: 15 deterministic checks on every draft.</strong> Each draft is checked for structure, length, links, prohibited claim patterns, and catalog prices before an LLM review, and failed checks are shown to the reviewer.</li>
+      <li class="reveal"><strong>Engineering quality: 154 automated tests.</strong> Offline tests with mocked LLM responses cover the evaluation layer, the repairs, the review loop, catalog grounding, channel derivation, the heading fixer, and preview rendering, and run in a few seconds.</li>
+      <li class="reveal"><strong>Cost visibility.</strong> Model calls are recorded by business, pipeline step, and model, and a business can set a budget per article.</li>
+    </ol>
+  </section>
+
+  <section id="repo">
+    <p class="label reveal"><a href="#repo">Public repository</a></p>
+    <h2 class="reveal">Public repository and production system</h2>
+    <p class="reveal">The public repository contains the content pipeline and its test suite, running with synthetic business configurations. The production system serves real businesses.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Public repository:</strong> the auto and chat pipelines, the six LLM roles, the deterministic evaluation layer and repairs, catalog grounding, channel derivation, image generation, the WordPress client, the Slack interface, and 154 automated tests.</li>
+      <li class="reveal"><strong>Production system:</strong> real business configurations and catalogs, the MCP media server with video generation, scheduled publishing to WordPress, email, and social channels, and inquiry attribution on the live site.</li>
+    </ol>
+    <h3 class="reveal">Run the public version</h3>
+    <p class="reveal">It needs Python 3.10+, a Slack app in Socket Mode, and an OpenAI API key.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Install and test.</strong> Run <code>pip install -r requirements.txt -r requirements-dev.txt</code>, then <code>pytest</code>. All 154 tests run offline; no key is needed.</li>
+      <li class="reveal"><strong>Configure.</strong> Copy <code>.env.example</code> to <code>.env</code> and set each business's Slack channel in its <code>merchant.json</code>.</li>
+      <li class="reveal"><strong>Start.</strong> <code>python main.py</code></li>
+      <li class="reveal"><strong>Use it in Slack.</strong> For example, <code>@bot auto 1</code> writes one post, <code>@bot auto on 09:00 14:00</code> schedules daily posts, and any other message starts a chat-mode thread.</li>
+    </ol>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/seo-content-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="stack">
+    <p class="label reveal"><a href="#stack">Tech stack</a></p>
+    <h2 class="reveal">Built with</h2>
+    <ol class="num">
+      <li class="reveal"><strong>AI &amp; Agents:</strong> six LLM roles with a shared review loop, MCP server for media tools, OpenAI API with structured JSON outputs, task-based model routing, prompt engineering, context engineering</li>
+      <li class="reveal"><strong>Evaluation:</strong> deterministic checks and repairs, tiered severity, catalog grounding, LLM review</li>
+      <li class="reveal"><strong>Generative media:</strong> image generation (text-to-image and image-to-image), video generation</li>
+      <li class="reveal"><strong>Programming:</strong> Python</li>
+      <li class="reveal"><strong>Integrations:</strong> Slack (Bolt, Socket Mode, Block Kit), WordPress REST API, Google Analytics 4</li>
+      <li class="reveal"><strong>Scheduling and state:</strong> APScheduler, session state machine, JSON persistence with locks</li>
+      <li class="reveal"><strong>Testing:</strong> pytest, 154 offline tests with mocked LLM responses</li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Luna Yue · AI Engineer · luna369yue@gmail.com</div>
+</footer>
+
+<script src="../site.js?v=41" defer></script>
+</body>
+</html>

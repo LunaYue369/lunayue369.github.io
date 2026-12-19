@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice AI Phone Answering · Speech-to-speech re-architecture on the OpenAI Realtime API · Luna Yue</title>
+<meta name="description" content="Case study by Luna Yue: re-architecting a multilingual voice AI phone-answering platform from a three-stage cascade to speech-to-speech with Twilio SIP, LiveKit WebRTC, and the OpenAI Realtime API, with tool-argument checks and a scripted-call evaluation.">
+<link rel="canonical" href="https://lunayue369.github.io/projects/voice-ai-phone-answering.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Voice AI Phone Answering · Luna Yue">
+<meta property="og:description" content="Speech-to-speech voice AI on Twilio SIP, LiveKit WebRTC, and the OpenAI Realtime API. ~80% lower response latency, ~300 ms time to first audio, ~95% information capture accuracy.">
+<meta property="og:url" content="https://lunayue369.github.io/projects/voice-ai-phone-answering.html">
+<meta property="og:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luna Yue, AI Engineer: agentic AI systems for business automation and real-time voice AI">
+<meta property="og:site_name" content="Luna Yue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta name="theme-color" content="#07050f">
+<link rel="stylesheet" href="../style.css?v=41">
+</head>
+<body class="case">
+<div id="progress"></div>
+<div class="cloud pink c1" aria-hidden="true"></div>
+<div class="cloud violet c2" aria-hidden="true"></div>
+<div class="cloud violet c3" aria-hidden="true"></div>
+<div class="cloud pink c4" aria-hidden="true"></div>
+<div class="cloud pink c5" aria-hidden="true"></div>
+<div class="cloud violet c6" aria-hidden="true"></div>
+<div class="cloud pink c7" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="../">Luna Yue</a>
+    <nav aria-label="Sections">
+      <a href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<nav class="case-nav" aria-label="On this page">
+  <div class="wrap">
+    <a class="all" href="../#work">All projects</a>
+    <a href="#overview">Overview</a><a href="#challenges">Challenges</a><a href="#architecture">Architecture</a><a href="#flow">Call flow</a><a href="#realtime">Real-time</a><a href="#capture">Capture</a><a href="#evaluation">Evaluation</a><a href="#decisions">Decisions</a><a href="#impact">Impact</a><a href="#stack">Tech stack</a>
+  </div>
+</nav>
+<div class="wrap narrow prose">
+
+  <section class="case-hero" id="overview">
+    <p class="kicker reveal"><span>Case study</span><span>Voice AI</span></p>
+    <h1 class="reveal">Voice AI <span class="grad">Phone Answering</span></h1>
+    <p class="label reveal"><a href="#overview">Overview</a></p>
+
+    <h3 class="reveal">Context</h3>
+    <p class="reveal">Small businesses miss calls outside working hours and during busy periods. A voice agent that answers the phone has two requirements that text agents do not: it must respond quickly enough to keep conversational turn-taking natural, and it must record details such as an email address correctly from telephone-quality audio.</p>
+
+    <h3 class="reveal">What I built</h3>
+    <p class="reveal">I re-architected a <strong>multi-tenant, multilingual voice AI phone-answering platform</strong> using <strong>Twilio SIP</strong>, <strong>LiveKit WebRTC</strong>, and the <strong>OpenAI Realtime API</strong>, with <strong>audio streaming</strong> and <strong>LLM tool calling</strong>. The platform answers inbound calls for multiple businesses, each with its own prompt, voice, and language settings. It answers questions, captures caller details, transfers to a person when needed, ends the call, and sends the business a summary. The original voice loop chained three stages: speech-to-text, a text language model, and text-to-speech. I re-architected it as a speech-to-speech loop on one realtime model and compared the two engines on matched scripted phone calls.</p>
+
+    <h3 class="reveal">Outcome</h3>
+    <p class="reveal">Response latency fell by <strong>~80%</strong>, from 1.5–2 s to <strong>~300 ms</strong> time to first audio, and information capture accuracy reached <strong>~95%</strong> across the caller details recorded in scripted-call evaluations. Time to first audio is measured from the end of the caller's turn to the first audio from the model; end-of-turn detection adds a separate, configurable delay.</p>
+    <ul class="stats reveal">
+      <li><strong data-count="80" data-prefix="~" data-suffix="%">~80%</strong>lower response latency</li>
+      <li><strong data-count="300" data-prefix="~" data-suffix=" ms">~300 ms</strong>time to first audio</li>
+      <li><strong data-count="95" data-prefix="~" data-suffix="%">~95%</strong>information capture accuracy</li>
+      <li><strong data-count="3">3</strong>languages supported on one phone line</li>
+    </ul>
+    <p class="reveal">The code for this project is private. This page describes the architecture and the engineering decisions.</p>
+  </section>
+
+  <section id="challenges">
+    <p class="label reveal"><a href="#challenges">Challenges &amp; solutions</a></p>
+    <h2 class="reveal">Engineering challenges and how the system solves them</h2>
+    <ol class="num">
+      <li class="reveal"><strong>A cascade adds processing stages to every reply.</strong> Speech-to-text, the language model, and text-to-speech each add delay before the agent responds. <span class="fix"><b>Solution</b> The speech-to-speech loop removes the separate transcription and synthesis stages from the response path.</span></li>
+      <li class="reveal"><strong>Transcription errors on spelled-out letters can propagate.</strong> On telephone audio, letters such as G and C or M and N are easily confused, and the language model reasons over the transcript it receives. <span class="fix"><b>Solution</b> The realtime model processes the caller's audio directly, and the agent reads the address back for the caller to confirm or correct.</span></li>
+      <li class="reveal"><strong>Spoken output and tool arguments can diverge.</strong> The model can read an address back correctly and still pass a different string to the tool. <span class="fix"><b>Solution</b> On the cascade, the capture tool receives the address and a separate letter-by-letter representation, and code reconstructs the address and compares the two.</span></li>
+      <li class="reveal"><strong>Line noise can interrupt the greeting.</strong> Noise at the start of a call can be detected as speech and cut the greeting short. <span class="fix"><b>Solution</b> Barge-in is disabled for the greeting and enabled for the conversational turns that follow.</span></li>
+      <li class="reveal"><strong>Callers mix languages, and spelled letters distort language detection.</strong> <span class="fix"><b>Solution</b> The summary language is selected from normalized caller content, excluding isolated spelled letters from the calculation.</span></li>
+      <li class="reveal"><strong>Testing a new engine on production traffic introduces operational risk.</strong> <span class="fix"><b>Solution</b> The speech-to-speech worker runs as a separate service with its own dispatch rule and test number.</span></li>
+      <li class="reveal"><strong>Two engines report different internal metrics.</strong> <span class="fix"><b>Solution</b> Both workers measure response latency with the same event definitions and monotonic timing, and report the first turn of a call separately.</span></li>
+      <li class="reveal"><strong>Realtime audio introduces variable per-call costs.</strong> <span class="fix"><b>Solution</b> Each call records token usage by type and a cost breakdown with a pricing version, and a report is posted to Slack after the call.</span></li>
+    </ol>
+  </section>
+
+  <section id="architecture">
+    <p class="label reveal"><a href="#architecture">Architecture</a></p>
+    <h2 class="reveal">From a cascade to speech-to-speech</h2>
+    <p class="reveal">The telephony and media layers are the same in both versions. A phone number routes the call over a SIP trunk into a LiveKit room, and a Python agent worker joins the room as a participant. Each call is handled by an isolated agent job process. The two versions differ in the voice loop that runs once per turn.</p>
+    <figure class="diagram wide reveal">
+      <img src="../assets/voice-architecture-cascade.svg?v=41" width="1600" height="900" alt="Original cascade architecture. A caller reaches a phone number and SIP trunk, a LiveKit room, and an agent worker. Each turn passes through voice activity and turn detection, speech-to-text, a text language model with tool calls, and text-to-speech. Transcription errors can propagate to later steps, and three stages in a row take 1.5 to 2 seconds before the agent replies. Function tools, post-call processing, and a Postgres database sit below the loop.">
+      <figcaption>The original architecture: a three-stage cascade inside the voice loop.</figcaption>
+    </figure>
+    <figure class="diagram wide reveal">
+      <img src="../assets/voice-architecture-speech-to-speech.svg?v=41" width="1600" height="900" alt="Re-architected voice loop. The telephony and media layers are unchanged. Each turn passes caller audio directly to one realtime voice model, which returns audio and handles server-side voice activity detection, barge-in, and tool calls. Time to first audio is about 300 milliseconds, averaged over 15 test calls. The cost per call is higher in the measured calls.">
+      <figcaption>The re-architected voice loop: audio in, audio out, with the telephony and media layers unchanged.</figcaption>
+    </figure>
+    <h3 class="reveal">The two versions compared</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th></th><th>Cascade</th><th>Speech-to-speech</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stages per turn</td><td>Three: speech-to-text, language model, text-to-speech</td><td>One realtime model</td></tr>
+          <tr><td>What the model receives</td><td>A transcript</td><td>The caller's audio</td></tr>
+          <tr><td>Spelled-out email addresses</td><td>Depend on the transcript; errors can propagate into tool arguments</td><td>Captured from audio, with read-back and correction</td></tr>
+          <tr><td>Languages</td><td>A language is detected at the greeting, then a language-specific pipeline is created</td><td>The realtime model supports language switching within a call</td></tr>
+          <tr><td>Voices</td><td>Voices from the configured text-to-speech services, including custom voices</td><td>Voices available in the realtime model</td></tr>
+          <tr><td>Cost per call</td><td>Lower in the measured calls</td><td>Higher in the measured calls</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="flow">
+    <p class="label reveal"><a href="#flow">Call flow</a></p>
+    <h2 class="reveal">One call, step by step</h2>
+    <ol class="timeline">
+      <li><strong>Routing.</strong> The caller dials the business number. The SIP trunk routes the call into a new LiveKit room, and a dispatch rule assigns an agent worker.</li>
+      <li><strong>Tenant configuration.</strong> The worker identifies the business from the called number and loads its prompt, greeting, voice, and language settings from PostgreSQL.</li>
+      <li><strong>Greeting.</strong> The agent speaks the greeting. Barge-in is disabled for this utterance.</li>
+      <li><strong>Conversation.</strong> Audio streams in both directions. Server-side voice activity detection and turn-detection settings control response timing, and the caller can interrupt the agent.</li>
+      <li><strong>Tool calls.</strong> During the conversation the model calls function tools to look up business facts, record caller details, transfer to a person, and end the call.</li>
+      <li><strong>After the call.</strong> The worker stores the transcript, generates a summary in the dominant language of the conversation, sends it to the business by email, and writes latency, quality, and cost metrics to the database and to Slack.</li>
+    </ol>
+  </section>
+
+  <section id="realtime">
+    <p class="label reveal"><a href="#realtime">Real-time design</a></p>
+    <h2 class="reveal">Keeping work off the response path</h2>
+    <p class="reveal">Response timing is critical to turn-taking in a phone call. Much of the engineering in the worker keeps slow operations away from the response path.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Prewarmed processes.</strong> The worker keeps idle processes with the voice activity detection model already loaded, which reduces setup work before an incoming call is handled.</li>
+      <li class="reveal"><strong>Configuration before the session starts.</strong> Tenant settings are loaded once at the start of a call, which avoids configuration lookups during the conversation.</li>
+      <li class="reveal"><strong>Language handover in the cascade.</strong> A greeting session asks for the caller's language. The main session is initialized while a short transition phrase plays, which reduces the perceived handover delay, and one session owns the audio at a time.</li>
+      <li class="reveal"><strong>Late caller metadata.</strong> Caller metadata may arrive after audio is available, so the worker initializes the session first and completes the caller record when the number arrives.</li>
+      <li class="reveal"><strong>Deferred persistence and post-call work.</strong> In the speech-to-speech loop, transcript lines are buffered with monotonic timestamps and persisted after the call. The summary, the email, and the metrics are also produced after the call ends.</li>
+      <li class="reveal"><strong>Event-driven metrics.</strong> Session events (transcripts, state changes, tool executions, and usage reports) feed the latency, talk-ratio, interruption, and cost metrics, without a separate synchronous measurement step in the response path.</li>
+    </ol>
+  </section>
+
+  <section id="capture">
+    <p class="label reveal"><a href="#capture">Capture reliability</a></p>
+    <h2 class="reveal">Getting an email address right over the phone</h2>
+    <p class="reveal">Accurate email capture is difficult over telephone-quality audio, particularly when callers spell addresses. I addressed it in two stages: first with a consistency check on top of the cascade, then with an architectural change. The general principle, in which the model interprets and generates and code constrains and validates, is described in the <a href="oem-quote-agent.html#guardrails">OEM/ODM Quoting Agent case study</a>.</p>
+    <h3 class="reveal">Stage 1: Dual capture on the cascade</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Phonetic read-back.</strong> The agent reads the address back one letter at a time, using a fixed phonetic alphabet with one word per letter, and asks the caller to confirm or correct it.</li>
+      <li class="reveal"><strong>Two representations of the same address.</strong> The capture tool receives two model-generated values: the email string and its letter-by-letter spelling. The tool schema requires both. Code reconstructs the address from the spelling and compares the values.</li>
+      <li class="reveal"><strong>Mismatches are flagged.</strong> When the values disagree and the reconstructed address is well-formed, the system keeps the reconstructed address and marks it as unverified. In the observed test mismatches, the letter-by-letter representation was more reliable than the direct address argument, and retrying did not resolve them.</li>
+    </ol>
+    <h3 class="reveal">Stage 2: Removing the separate transcription stage</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Audio in, audio out.</strong> Dual capture improved reliability, but it compensated for an imperfect transcript. In the speech-to-speech loop the realtime model works with the caller's audio, including pronunciation, pauses, and spelling rhythm. The capture tool takes one argument, and the agent still reads the address back for confirmation.</li>
+      <li class="reveal"><strong>Spoken addresses only.</strong> The prompt instructs the model to capture only an address the caller has spoken, and code rejects empty submissions.</li>
+      <li class="reveal"><strong>First attempts and final values are evaluated separately.</strong> Each capture and each correction is recorded and compared with scripted ground truth.</li>
+    </ol>
+    <p class="reveal">Sometimes an architectural change is more effective than adding another compensation layer.</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Owner</th><th>Control</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hear the address</td><td><span class="who llm">LLM</span></td><td>Cascade: a transcript. Speech-to-speech: the caller's audio</td></tr>
+          <tr><td>Read it back</td><td><span class="who llm">LLM</span></td><td>Letter by letter; the caller confirms or corrects</td></tr>
+          <tr><td>Build the tool arguments</td><td><span class="who llm">LLM</span></td><td>Cascade: two required arguments. Speech-to-speech: one argument</td></tr>
+          <tr><td>Check consistency</td><td><span class="who code">Code</span></td><td>Cascade: reconstruct from letters, compare, and flag mismatches. Both: reject empty values</td></tr>
+          <tr><td>Evaluate</td><td><span class="who code">Code</span></td><td>Captured values compared with scripted ground truth</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="evaluation">
+    <p class="label reveal"><a href="#evaluation">Evaluation</a></p>
+    <h2 class="reveal">A controlled comparison on scripted phone calls</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Matched scripted calls.</strong> Both engines were evaluated with the same scripted scenarios and the same incoming phone number, in English and Chinese. Six scenarios cover a standard call, a spelled-out email address, repeated corrections, a language switch, silence, and interruptions.</li>
+      <li class="reveal"><strong>Comparable latency measurements.</strong> Both workers use the same event definitions and monotonic timing to measure response latency. End-of-turn delay is reported separately from response generation.</li>
+      <li class="reveal"><strong>First turn reported separately.</strong> The first response of each call is reported on its own and is not included in the averages for later turns.</li>
+      <li class="reveal"><strong>Seventeen categories of evaluation data per call.</strong> They include first-response latency, latency per turn, stutters, interruptions, talk ratio, tool calls and their arguments, how the call ended, token usage by type, and cost.</li>
+      <li class="reveal"><strong>Capture against ground truth.</strong> Test scripts use known values, and captured values are compared with the script, separating initial attempts from final corrected values.</li>
+    </ol>
+    <h3 class="reveal">What the comparison showed</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Measure</th><th>Cascade</th><th>Speech-to-speech</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Response latency</td><td>Higher</td><td>Lower on every latency measure</td></tr>
+          <tr><td>Spelled-out email addresses</td><td>Letter errors were common, and corrections often did not reach the record</td><td>Final captured addresses matched the script, some after read-back and correction</td></tr>
+          <tr><td>Ending the call</td><td>The caller usually had to hang up</td><td>The agent usually ended the call itself</td></tr>
+          <tr><td>Call length for the same scenario</td><td>Longer</td><td>Shorter, with a similar number of turns</td></tr>
+          <tr><td>Cost per call</td><td>Lower</td><td>Higher</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal">These are scripted calls over the real telephony path, not randomized production traffic, and the sample is small.</p>
+  </section>
+
+  <section id="decisions">
+    <p class="label reveal"><a href="#decisions">Design decisions</a></p>
+    <h2 class="reveal">Decisions and trade-offs</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Speech-to-speech for the voice loop.</strong> It has a higher measured cost per call and a different set of voice options, but it removes the standalone transcription and synthesis stages and reduces the system's dependence on a transcript.</li>
+      <li class="reveal"><strong>Keep LiveKit and the SIP trunk.</strong> Retaining the media layer keeps one more service in the architecture, but it preserved SIP bridging, rooms for transfers, recording, and session events, and limited the change to the agent session.</li>
+      <li class="reveal"><strong>Consistency checks in code.</strong> A two-argument tool adds schema and validation complexity, but it enables a check without a separate model call. Prompt-only retries did not resolve the observed mismatches.</li>
+      <li class="reveal"><strong>Isolated worker for the new engine.</strong> A second service and dispatch rule add operational overhead, but they keep scripted tests separate from production tenant traffic.</li>
+      <li class="reveal"><strong>Prewarmed job processes.</strong> Idle processes consume CPU and memory, but they reduce initialization overhead and provide process-level failure isolation.</li>
+      <li class="reveal"><strong>Common event-based metrics.</strong> They offer less provider-specific diagnostic detail, but they support comparable measurements across the two engines.</li>
+      <li class="reveal"><strong>Prompts reused first, then adjusted.</strong> Reusing the original prompts reduced prompt-related variation during the initial comparison. Instructions that existed to compensate for transcription and text-to-speech were adjusted separately.</li>
+    </ol>
+  </section>
+
+  <section id="impact">
+    <p class="label reveal"><a href="#impact">Impact &amp; reliability</a></p>
+    <h2 class="reveal">Latency, capture quality, and measurement</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Latency: ~80% lower response latency, to ~300 ms time to first audio.</strong> The speech-to-speech loop was faster on every latency measure in the scripted-call comparison.</li>
+      <li class="reveal"><strong>Capture quality: ~95% information capture accuracy.</strong> The figure covers all caller details the agent records, such as name, contact information, and the reason for the call. Final recorded values are compared with scripted ground truth, and spelled-out email addresses are captured with read-back and correction.</li>
+      <li class="reveal"><strong>Multilingual: English, Chinese, and Spanish supported on one phone line.</strong> The summary uses the dominant language identified from the normalized conversation content.</li>
+      <li class="reveal"><strong>Measured trade-offs.</strong> The re-architecture was evaluated with matched scripted calls, common latency definitions, and per-call cost tracking, including its higher cost per call.</li>
+    </ol>
+  </section>
+
+  <section id="stack">
+    <p class="label reveal"><a href="#stack">Tech stack</a></p>
+    <h2 class="reveal">Built with</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Voice AI:</strong> OpenAI Realtime API (speech-to-speech), audio streaming, LLM tool calling, server-side voice activity detection, barge-in handling, prompt engineering</li>
+      <li class="reveal"><strong>Telephony and media:</strong> Twilio SIP, LiveKit WebRTC, LiveKit Agents</li>
+      <li class="reveal"><strong>Cascade pipeline:</strong> Deepgram and OpenAI speech-to-text, ElevenLabs and Fish Audio text-to-speech, Silero VAD</li>
+      <li class="reveal"><strong>Programming:</strong> Python, asyncio</li>
+      <li class="reveal"><strong>Data and cloud:</strong> PostgreSQL (Supabase), AWS EC2</li>
+      <li class="reveal"><strong>Evaluation and operations:</strong> scripted-call comparison, per-call latency, quality, and cost metrics, Slack reports</li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Luna Yue · AI Engineer · luna369yue@gmail.com</div>
+</footer>
+
+<script src="../site.js?v=41" defer></script>
+</body>
+</html>

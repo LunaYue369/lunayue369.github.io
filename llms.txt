@@ -1,0 +1,39 @@
+# Luna Yue
+
+> AI Engineer who designs and ships agentic AI systems for business automation and real-time voice AI products: LangGraph agentic workflows with RAG, long-term memory and human-in-the-loop workflows, backed by full-stack engineering, cloud deployment and applied machine learning research.
+
+Contact: luna369yue@gmail.com
+LinkedIn: https://www.linkedin.com/in/luna369/
+GitHub: https://github.com/LunaYue369
+Work status: Green Card Holder
+
+## Skills
+
+- AI and agents: Agentic AI, LangGraph, multi-agent systems, LLMs, RAG, MCP, context engineering, long-term memory, embeddings, tool calling, prompt engineering, human-in-the-loop, Claude Code, OpenAI API, Anthropic API
+- Voice AI: OpenAI Realtime API, LiveKit, speech-to-speech, STT/ASR, TTS, SIP, WebRTC, VoIP, real-time audio streaming, multi-turn dialogue, intent recognition
+- Programming: Python, SQL, TypeScript, JavaScript, Java, C++
+- Backend and APIs: FastAPI, REST APIs, Node.js, Express.js, Flask
+- Database: PostgreSQL, pgvector, Supabase, Firestore, Firebase, MongoDB, MySQL
+- Cloud and DevOps: AWS, EC2, GCP, Vercel, CI/CD, Git
+- Frontend: React.js, Next.js, HTML, CSS
+
+## Experience
+
+- AI Engineer, GMIC AI, Inc., Feb 2026 to present. OEM/ODM quoting agent with LangGraph, RAG, human-in-the-loop workflows, long-term memory and rule-based pricing (26% lower inquiry drop-off); B2B outreach agent for lead discovery and personalized outreach drafts (60+ hours saved per week, 3x outbound volume); generative AI system using MCP for SEO blogs, image and video generation, multichannel publishing and marketing attribution (2 posts per day, 90%+ less production time, 50%+ of inquiry growth); multi-tenant voice AI platform re-architected on the OpenAI Realtime API (about 80% lower response latency to about 300 ms, about 95% information capture accuracy).
+- ML Researcher, University of Illinois Urbana-Champaign, Mar 2025 to May 2025. Human-AI collaboration research on LLM-generated explanations for toxic comment moderation: within-subjects study with 30 participants, 3.6% improvement in F1 score, classifier at 98% accuracy.
+- Full Stack Web Developer, Carbonsmith, Aug 2024 to Dec 2024. Modernized 60+ RESTful APIs from Flask to FastAPI, migrated Firestore to PostgreSQL (2x user growth, 30% lower latency), React interfaces across 10+ user workflows, CI/CD (50% shorter release cycles).
+- Software Engineer, YoLink, Inc., Jul 2022 to Sep 2022. Zendesk omnichannel ticketing (50% faster customer service), automated support chatbot (40% fewer manual replies), Python IoT API features.
+
+## Education
+
+- Master of Computer Science, University of Illinois Urbana-Champaign, Aug 2023 to May 2025, GPA 3.79/4.0
+- B.S. Computer Science with minors in Statistics and Economics, University of California, Irvine, Sep 2019 to Jun 2023, GPA 3.87/4.0
+
+## Projects
+
+- [OEM/ODM Quoting Agent](https://lunayue369.github.io/projects/oem-quote-agent.html): a production LangGraph agent that turns incomplete hardware inquiries into traceable, rule-based quotes. It clarifies requirements over multiple turns, retrieves product knowledge and historical deals through RAG, and supports human review, quote revisions and feedback-driven learning. 26% lower inquiry drop-off, 100% code-calculated prices, 3 human checkpoints, 1,220 automated core-agent tests. Code: https://github.com/LunaYue369/oem-quote-agent
+- [B2B Lead Discovery Agent](https://lunayue369.github.io/projects/b2b-lead-agent.html): a production LangGraph agent that identifies companies showing early signs of hardware manufacturing needs and drafts personalized outreach. It turns public LinkedIn posts into company-level leads, scores them with evidence verified against the source text, and learns from reviewer decisions and draft edits through resumable human-in-the-loop workflows in Slack. 60+ hours saved every week, 3x outbound volume, 100% of displayed evidence quotes verified, 1,030 automated tests. Code: https://github.com/LunaYue369/b2b-lead-agent
+- [Voice AI Phone Answering](https://lunayue369.github.io/projects/voice-ai-phone-answering.html): a multilingual, multi-tenant phone-answering platform on Twilio SIP, LiveKit WebRTC, and the OpenAI Realtime API, with audio streaming and LLM tool calling. The voice loop was re-architected from a three-stage cascade (speech-to-text, language model, text-to-speech) to speech-to-speech, and the two engines were compared on matched scripted phone calls. About 80% lower response latency, about 300 ms time to first audio, about 95% information capture accuracy. The code is private.
+- [SEO Content Agent](https://lunayue369.github.io/projects/seo-content-agent.html): a generative AI system for SEO blogs, image and video generation through MCP tools, multichannel publishing, and marketing attribution. It writes posts from business-specific brand guidelines, validates every draft with 15 deterministic checks before an LLM review, publishes across WordPress, email, and social channels, and tracks the inquiries attributed to each article. 2 posts per day on schedule, 90%+ less production time per post, 50%+ of inquiry growth attributed to content. Code: https://github.com/LunaYue369/seo-content-agent
+- [SMB Cold Outreach Agent](https://lunayue369.github.io/projects/smb-outreach-agent.html): a multi-user outreach workflow for sales teams that sell to local businesses, operated from Slack. It collects business listings from Google Maps, screens contact addresses, saves each list for the salesperson to review, and uses five LLM roles (research, writing, review, reply analysis, reporting) with an LLM review gate of up to three rounds. Emails are sent from the salesperson's own Gmail, and replies are classified and reported. 270+ local businesses contacted in one production campaign; 170 offline automated tests in the public repository. Code: https://github.com/LunaYue369/smb-outreach-agent
+- [AI Toxic Comment Moderation Research](https://lunayue369.github.io/projects/toxic-comment-moderation-research.html): a graduate course research project on how GPT-4o labels and explanations change human toxic comment moderation (within-subjects study, 30 participants, 3.6% F1 after AI assistance), plus a neural network classifier at 98% accuracy and a moderation chatbot prototype.

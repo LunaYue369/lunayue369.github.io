@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Lead Discovery Agent · LangGraph lead discovery and outreach agent · Luna Yue</title>
+<meta name="description" content="Case study by Luna Yue: a LangGraph agent that turns public LinkedIn posts into company-level leads, scores them with evidence verified against the source text, and drafts personalized outreach through resumable human-in-the-loop workflows in Slack, with long-term memory for preference learning.">
+<link rel="canonical" href="https://lunayue369.github.io/projects/b2b-lead-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="B2B Lead Discovery Agent · Luna Yue">
+<meta property="og:description" content="Lead discovery and personalized outreach for B2B hardware sales. LangGraph, human-in-the-loop, long-term memory, PostgreSQL, Slack, AWS, 1,030 tests.">
+<meta property="og:url" content="https://lunayue369.github.io/projects/b2b-lead-agent.html">
+<meta property="og:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luna Yue, AI Engineer: agentic AI systems for business automation and real-time voice AI">
+<meta property="og:site_name" content="Luna Yue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta name="theme-color" content="#07050f">
+<link rel="stylesheet" href="../style.css?v=41">
+</head>
+<body class="case">
+<div id="progress"></div>
+<div class="cloud pink c1" aria-hidden="true"></div>
+<div class="cloud violet c2" aria-hidden="true"></div>
+<div class="cloud violet c3" aria-hidden="true"></div>
+<div class="cloud pink c4" aria-hidden="true"></div>
+<div class="cloud pink c5" aria-hidden="true"></div>
+<div class="cloud violet c6" aria-hidden="true"></div>
+<div class="cloud pink c7" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="../">Luna Yue</a>
+    <nav aria-label="Sections">
+      <a href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<nav class="case-nav" aria-label="On this page">
+  <div class="wrap">
+    <a class="all" href="../#work">All projects</a>
+    <a href="#overview">Overview</a><a href="#challenges">Challenges</a><a href="#data">Data</a><a href="#architecture">Architecture</a><a href="#scoring">Scoring</a><a href="#review">Review</a><a href="#learning">Learning</a><a href="#decisions">Decisions</a><a href="#impact">Impact</a><a href="#repo">Repository</a>
+  </div>
+</nav>
+<div class="wrap narrow prose">
+
+  <section class="case-hero" id="overview">
+    <p class="kicker reveal"><span>Case study</span><span>Sales agent</span></p>
+    <h1 class="reveal">B2B Lead <span class="grad">Discovery Agent</span></h1>
+    <p class="label reveal"><a href="#overview">Overview</a></p>
+
+    <h3 class="reveal">Context</h3>
+    <p class="reveal">Contract manufacturers often compete for a project well before a purchase order is issued. The useful moment is earlier: a crowdfunding campaign that just closed, a founder hiring a first hardware engineer, a prototype shown at a trade show. These signals are public, but finding them by hand is time-consuming and difficult to scale.</p>
+
+    <h3 class="reveal">What I built</h3>
+    <p class="reveal">I designed and built a <strong>LangGraph</strong> agent that automates <strong>lead discovery</strong> and <strong>personalized outreach draft generation</strong>. It turns public LinkedIn posts into company-level leads, qualifies them with rules, LLM scoring, and deterministic scoring, and delivers ranked lead cards to Slack. The system implements <strong>resumable human-in-the-loop workflows</strong> and <strong>long-term memory</strong> for preference learning, on Python, PostgreSQL, and AWS.</p>
+
+    <h3 class="reveal">Outcome</h3>
+    <p class="reveal">The agent <strong>saves 60+ hours per week</strong> on prospecting and outreach and delivers <strong>3x outbound volume</strong>. Every evidence quote displayed to the sales team is verified against the source text by code, and the pipeline is covered by 1,030 automated tests.</p>
+    <ul class="stats reveal">
+      <li><strong data-count="60" data-suffix="+">60+</strong>hours saved every week</li>
+      <li><strong data-count="3" data-suffix="×">3×</strong>outbound volume</li>
+      <li><strong data-count="100" data-suffix="%">100%</strong>displayed evidence quotes verified</li>
+      <li><strong data-count="1030">1,030</strong>automated tests</li>
+    </ul>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/b2b-lead-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="challenges">
+    <p class="label reveal"><a href="#challenges">Challenges &amp; solutions</a></p>
+    <h2 class="reveal">Engineering challenges and how the agent solves them</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Manual prospecting is time-consuming and difficult to scale.</strong> A marketer reading LinkedIn by hand covers only what one keyword and the feed surface that day, and keeps no record of what was already reviewed. <span class="fix"><b>Solution</b> A scheduled daily batch runs a managed set of search queries within a fixed budget and checks every result against what the system has already processed.</span></li>
+      <li class="reveal"><strong>Ad hoc assistant searches lack persistent pipeline state.</strong> Asking a chat assistant to find leads returns a small sample that varies between runs, with no persistent deduplication, storage, or audit trail by default. <span class="fix"><b>Solution</b> Collection, filtering, scoring, and delivery are separate pipeline stages with persisted inputs and outputs. The LLM is used only where judgment is needed.</span></li>
+      <li class="reveal"><strong>Browser automation requires ongoing maintenance.</strong> Playwright and UI-automation scrapers break when page structures change, and they may require authenticated sessions. <span class="fix"><b>Solution</b> Posts are collected through a managed data API that returns structured JSON. The system does not log in to or automate any LinkedIn account, and vendor field names are confined to one adapter layer.</span></li>
+      <li class="reveal"><strong>Vendor data is post-shaped, but a lead is a company.</strong> One post can concern the author's employer, a company it mentions, or the original author of a repost. <span class="fix"><b>Solution</b> A three-step normalization turns raw items into typed signals, expands each signal into company candidates, and merges candidates into one cluster per company.</span></li>
+      <li class="reveal"><strong>Keyword search is mostly noise, and scoring everything with an LLM is expensive.</strong> Suppliers advertising themselves, recruiters, and buying guides dominate the results. <span class="fix"><b>Solution</b> Two rule gates filter recognizable noise before any LLM scoring cost is incurred, and a score-based cooldown avoids paying to analyze the same company again too soon.</span></li>
+      <li class="reveal"><strong>LLMs fabricate evidence.</strong> A model asked why a company qualifies can invent the sentence that supports its answer. <span class="fix"><b>Solution</b> The model must quote the post verbatim. Code locates every quote in the stored source text, re-asks only for the companies that failed, and discards a company whose quotes still cannot be found.</span></li>
+      <li class="reveal"><strong>The post author may not represent the target company.</strong> The author may work elsewhere, may have left, or may only have mentioned the company. <span class="fix"><b>Solution</b> The agent classifies each author's relation to the company into nine classes and pays for a profile lookup only where it can change the answer.</span></li>
+      <li class="reveal"><strong>Sales decisions take time.</strong> A reviewer may respond to a lead hours or days later, and a draft goes through several rounds of comments. <span class="fix"><b>Solution</b> Two LangGraph state graphs pause at human-in-the-loop interrupts and resume in the same Slack thread when the reply arrives.</span></li>
+    </ol>
+  </section>
+
+  <section id="data">
+    <p class="label reveal"><a href="#data">Data acquisition</a></p>
+    <h2 class="reveal">From public posts to company-level leads</h2>
+    <p class="reveal">The agent collects public posts through Apify actors, a managed data API. Three actors are used: post search, company profiles, and person profiles. Each is called through an adapter that implements one interface and reports the number of billed items.</p>
+    <h3 class="reveal">Why a managed data API</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Approach</th><th>Coverage</th><th>Maintenance</th><th>Account access</th><th>Repeatable and auditable</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Manual research</td><td>Limited by reviewer capacity</td><td>Ongoing manual effort</td><td>None automated</td><td>Requires manual records</td></tr>
+          <tr><td>Ad hoc assistant search</td><td>A small sample that varies between runs</td><td>Little setup</td><td>Depends on the integration</td><td>Not by default</td></tr>
+          <tr><td>Browser automation</td><td>Depends on what the session can access</td><td>Sensitive to page changes</td><td>May require authenticated sessions</td><td>With custom infrastructure</td></tr>
+          <tr><td>Managed data API, used here</td><td>Query-dependent</td><td>Vendor-managed extraction, one adapter to maintain</td><td>No account login in this implementation</td><td>Persisted inputs and outputs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="reveal">From raw vendor data to structured leads</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Adapter boundary.</strong> Only the <code>adapters/</code> package knows the vendor's field names. Each raw item is translated into a <code>RawSignal</code> with a fixed set of typed fields, and the original item is kept alongside them.</li>
+      <li class="reveal"><strong>Strict input validation.</strong> The adapter checks invariants on every item, such as a missing ID, a missing post date, or an author type that contradicts its company ID, and raises an error instead of storing a malformed record.</li>
+      <li class="reveal"><strong>Signals.</strong> Each <code>RawSignal</code> becomes a <code>Signal</code> with a content hash and the query terms it matched. The hash is computed on normalized text (Unicode normalization, invisible characters removed, whitespace collapsed, lowercased), which identifies the same text posted by different accounts.</li>
+      <li class="reveal"><strong>Candidates.</strong> One signal expands into several company candidates: the author's employer, taken from the company page or parsed from the headline; each company mentioned in the post, taken from the structured mention attributes; and the original author of a repost.</li>
+      <li class="reveal"><strong>Entity resolution.</strong> Candidates are merged into one cluster per company by an identity ladder: LinkedIn ID, then slug, then domain, then normalized name. A name-only cluster is merged into a stronger identity only when exactly one stronger cluster has the same normalized name.</li>
+      <li class="reveal"><strong>Corroboration.</strong> Corroboration is the number of distinct underlying events in a company cluster, so reposts of the same announcement count once.</li>
+      <li class="reveal"><strong>Dataset replay.</strong> Every harvest is stored as returned. A recorded dataset can be replayed through the same adapter interface, so rules and prompts are re-evaluated against history without additional data acquisition cost.</li>
+    </ol>
+    <h3 class="reveal">Field mapping at the adapter boundary</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Vendor field</th><th>Internal field</th><th>Used for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>content</code></td><td><code>text</code></td><td>LLM scoring and quote verification</td></tr>
+          <tr><td><code>author.info</code></td><td><code>actor_headline</code></td><td>Employer parsing and seniority</td></tr>
+          <tr><td><code>author.type</code></td><td><code>actor_type</code></td><td>Distinguishes a company page from a person</td></tr>
+          <tr><td><code>author.id</code>, <code>author.name</code> on company pages</td><td><code>actor_company</code></td><td>Company identity of the posting page</td></tr>
+          <tr><td><code>contentAttributes</code> company mentions</td><td><code>mentioned_companies</code></td><td>Companies the post refers to, with LinkedIn IDs</td></tr>
+          <tr><td><code>repost</code></td><td><code>reposted_from</code></td><td>Attributes the content to the original author</td></tr>
+          <tr><td><code>postedAt.date</code></td><td><code>observed_at</code></td><td>Recency score</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <p class="label reveal"><a href="#architecture">Architecture</a></p>
+    <h2 class="reveal">A data pipeline with two interactive state graphs</h2>
+    <p class="reveal">The discovery pipeline combines deterministic processing with LLM-assisted qualification. It is started by a daily timer or by a Slack request. The two conversations, lead search and drafting, are LangGraph state graphs checkpointed in PostgreSQL.</p>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 1150" role="img" aria-labelledby="dg-pipeline-title dg-pipeline-desc"><title id="dg-pipeline-title">Production discovery pipeline</title><desc id="dg-pipeline-desc">Code selects the queries for the day, or a Slack request plans them and a person approves the cost. Apify actors return public posts and the raw harvest is stored for replay. Code normalizes raw items into signals, applies a post-level rule gate, expands signals into companies and merges them by identity, then applies a company-level rule gate and a cooldown check. A language model ranks the remaining companies on four judged dimensions, code verifies every quote and computes three more dimensions, and the model verifies the buyer against the company profile and homepage. Code classifies the author relation and finds contacts. Lead cards are posted to Slack, where a reviewer decides, and a drafting thread plans, writes and revises outreach. Reviewer verdicts and draft edits are stored in long-term memory and inform the next run.</desc><defs><marker id="tip-dg-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n code"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">Select queries: pools,</tspan><tspan x="320" dy="1.25em">budget, ranking</tspan></text></g><g class="n data"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="-0.25em">Harvest public posts</tspan><tspan x="320" dy="1.25em">through Apify actors</tspan></text></g><g class="n code"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">Normalize raw items</tspan><tspan x="320" dy="1.25em">into signals</tspan></text></g><g class="n code"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="0.35em">Post-level rule gate</tspan></text></g><g class="n code"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="-0.25em">Expand to companies,</tspan><tspan x="320" dy="1.25em">merge by identity</tspan></text></g><g class="n code"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">Company-level rule gate,</tspan><tspan x="320" dy="1.25em">cooldown check</tspan></text></g><g class="n llm"><rect x="190" y="610" width="260" height="58" rx="14"/><text x="320" y="639" text-anchor="middle"><tspan x="320" dy="-0.25em">Coarse ranking:</tspan><tspan x="320" dy="1.25em">four judged dimensions</tspan></text></g><g class="n code"><rect x="190" y="700" width="260" height="58" rx="14"/><text x="320" y="729" text-anchor="middle"><tspan x="320" dy="-0.25em">Verify quotes, compute</tspan><tspan x="320" dy="1.25em">three dimensions</tspan></text></g><g class="n llm"><rect x="190" y="790" width="260" height="58" rx="14"/><text x="320" y="819" text-anchor="middle"><tspan x="320" dy="-0.25em">Verify the buyer: company</tspan><tspan x="320" dy="1.25em">profile and homepage</tspan></text></g><g class="n code"><rect x="190" y="880" width="260" height="58" rx="14"/><text x="320" y="909" text-anchor="middle"><tspan x="320" dy="-0.25em">Classify author relation,</tspan><tspan x="320" dy="1.25em">find contacts</tspan></text></g><g class="n human"><rect x="190" y="970" width="260" height="58" rx="14"/><text x="320" y="999" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ Lead cards in Slack,</tspan><tspan x="320" dy="1.25em">reviewer decides</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 488 V516" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 578 V606" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 668 V696" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 758 V786" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 848 V876" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M320 938 V966" marker-end="url(#tip-dg-pipeline)"/><g class="n human"><rect x="580" y="70" width="260" height="58" rx="14"/><text x="710" y="99" text-anchor="middle"><tspan x="710" dy="-0.25em">⏸ Slack request: plan</tspan><tspan x="710" dy="1.25em">queries, approve the cost</tspan></text></g><path class="a " d="M580 99 H454" marker-end="url(#tip-dg-pipeline)"/><text class="t" x="515" y="91" text-anchor="middle">on request</text><g class="n data"><rect x="580" y="160" width="260" height="58" rx="14"/><text x="710" y="189" text-anchor="middle"><tspan x="710" dy="-0.25em">Raw harvest stored</tspan><tspan x="710" dy="1.25em">for replay</tspan></text></g><path class="a " d="M450 189 H576" marker-end="url(#tip-dg-pipeline)"/><g class="n data"><rect x="580" y="340" width="260" height="58" rx="14"/><text x="710" y="369" text-anchor="middle"><tspan x="710" dy="-0.25em">Rule lists and scoring</tspan><tspan x="710" dy="1.25em">tables in configuration</tspan></text></g><path class="a " d="M580 369 H454" marker-end="url(#tip-dg-pipeline)"/><g class="n human"><rect x="580" y="970" width="260" height="58" rx="14"/><text x="710" y="999" text-anchor="middle"><tspan x="710" dy="-0.25em">⏸ Drafting thread:</tspan><tspan x="710" dy="1.25em">plan, write, revise</tspan></text></g><path class="a " d="M450 999 H576" marker-end="url(#tip-dg-pipeline)"/><text class="t" x="515" y="991" text-anchor="middle">contact</text><g class="n store"><rect x="60" y="1070" width="780" height="50" rx="14"/><text x="450" y="1095" text-anchor="middle" dy="0.35em">Long-term memory: reviewer verdicts and draft edits inform the next run</text></g><path class="a " d="M320 1028 V1066" marker-end="url(#tip-dg-pipeline)"/><path class="a " d="M710 1028 V1066" marker-end="url(#tip-dg-pipeline)"/><path class="a loop" d="M110 1070 V99 H186" marker-end="url(#tip-dg-pipeline)"/><text class="t" x="96" y="560" text-anchor="middle" transform="rotate(-90 96 560)">query ranking and preferences for the next run</text></svg>
+      <figcaption>The production discovery pipeline: pink steps are the language model, blue steps are code and rules, violet steps pause for a person.</figcaption>
+    </figure>
+    <h3 class="reveal">Step by step</h3>
+    <ol class="timeline">
+      <li>Code selects the day's queries from three pools (pinned, proven, candidate) within a daily budget.</li>
+      <li>Apify actors return matching public posts as structured JSON, and the raw harvest is stored.</li>
+      <li>Adapters translate vendor items into signals. A post-level rule gate drops off-topic posts, buying guides, and text already seen under another account.</li>
+      <li>Signals are expanded into companies and merged by identity. A company-level rule gate drops suppliers, media, and crowdfunding platforms while keeping the other companies named in the same post.</li>
+      <li>Companies in cooldown are skipped. The LLM ranks the rest, code verifies every quote, and the top-ranked companies are verified against their company profile and homepage.</li>
+      <li>Ranked lead cards with contacts are posted to Slack. <span class="wait">⏸ waits for a human</span></li>
+      <li>In a card's thread, the drafting graph plans, writes, and revises the outreach. <span class="wait">⏸ waits for a human</span></li>
+    </ol>
+    <h3 class="reveal">Interactive LangGraph state graphs</h3>
+    <p class="reveal">Both graphs pause at human-in-the-loop interrupts and resume from the last persisted checkpoint when a reply arrives in Slack.</p>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 820" role="img" aria-labelledby="dg-search-title dg-search-desc"><title id="dg-search-title">Lead search state graph</title><desc id="dg-search-desc">A LangGraph state graph. The model interprets the request and asks a clarifying question if it is too vague. Code retrieves stored preferences, the model plans queries that code screens, and the graph shows the plan and its cost and waits for approval. The reply is classified as run, change or cancel. Change plans again, cancel ends the conversation, and run executes the discovery pipeline, finds contacts and delivers lead cards.</desc><defs><marker id="tip-dg-search" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n llm"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="0.35em">understand_intent</tspan></text></g><g class="n code"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="-0.25em">retrieve_knowledge:</tspan><tspan x="320" dy="1.25em">stored preferences</tspan></text></g><g class="n llm"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">plan_queries,</tspan><tspan x="320" dy="1.25em">screened by code</tspan></text></g><g class="n human"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ Show the plan and its</tspan><tspan x="320" dy="1.25em">cost, wait for approval</tspan></text></g><g class="n llm"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="-0.25em">classify_reply: run,</tspan><tspan x="320" dy="1.25em">change, or cancel</tspan></text></g><g class="n code"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">run_harvest:</tspan><tspan x="320" dy="1.25em">the discovery pipeline</tspan></text></g><g class="n code"><rect x="190" y="610" width="260" height="58" rx="14"/><text x="320" y="639" text-anchor="middle"><tspan x="320" dy="0.35em">find_contacts</tspan></text></g><g class="n data"><rect x="190" y="700" width="260" height="58" rx="14"/><text x="320" y="729" text-anchor="middle"><tspan x="320" dy="-0.25em">deliver: lead cards</tspan><tspan x="320" dy="1.25em">in the Slack thread</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-search)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-search)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-search)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-search)"/><path class="a " d="M320 488 V516" marker-end="url(#tip-dg-search)"/><path class="a " d="M320 578 V606" marker-end="url(#tip-dg-search)"/><path class="a " d="M320 668 V696" marker-end="url(#tip-dg-search)"/><text class="t" x="330" y="510" text-anchor="start">run</text><g class="n human"><rect x="580" y="70" width="260" height="58" rx="14"/><text x="710" y="99" text-anchor="middle"><tspan x="710" dy="-0.25em">⏸ Ask a clarifying</tspan><tspan x="710" dy="1.25em">question</tspan></text></g><path class="a " d="M450 82 H576" marker-end="url(#tip-dg-search)"/><path class="a " d="M580 100 H454" marker-end="url(#tip-dg-search)"/><text class="t" x="515" y="75" text-anchor="middle">too vague</text><g class="n data"><rect x="580" y="430" width="260" height="58" rx="14"/><text x="710" y="459" text-anchor="middle"><tspan x="710" dy="-0.25em">Cancel: the</tspan><tspan x="710" dy="1.25em">conversation ends</tspan></text></g><path class="a " d="M450 459 H576" marker-end="url(#tip-dg-search)"/><text class="t" x="515" y="451" text-anchor="middle">cancel</text><path class="a loop" d="M190 459 H110 V99 H186" marker-end="url(#tip-dg-search)"/><text class="t" x="96" y="280" text-anchor="middle" transform="rotate(-90 96 280)">change: plan again</text></svg>
+      <figcaption>Lead search graph. Node names are the real node names in the code.</figcaption>
+    </figure>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 1000" role="img" aria-labelledby="dg-drafting-title dg-drafting-desc"><title id="dg-drafting-title">Drafting state graph</title><desc id="dg-drafting-desc">A LangGraph state graph. Code retrieves writing preferences, the graph asks what to write, the model plans the drafts, and the graph waits for approval of the plan. An approved plan is written and checked by code, then the graph waits for feedback. Feedback is classified and each round is recorded in long-term memory. The graph then waits again, rewrites a draft, replans, or ends when every draft is final or dropped.</desc><defs><marker id="tip-dg-drafting" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n code"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">retrieve_knowledge:</tspan><tspan x="320" dy="1.25em">writing preferences</tspan></text></g><g class="n human"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="0.35em">⏸ Ask what to write</tspan></text></g><g class="n llm"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="0.35em">plan_drafts</tspan></text></g><g class="n human"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ Show the plan,</tspan><tspan x="320" dy="1.25em">wait for approval</tspan></text></g><g class="n llm"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="0.35em">classify_plan_reply</tspan></text></g><g class="n llm"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">write_draft,</tspan><tspan x="320" dy="1.25em">checked by code</tspan></text></g><g class="n human"><rect x="190" y="610" width="260" height="58" rx="14"/><text x="320" y="639" text-anchor="middle"><tspan x="320" dy="0.35em">⏸ Wait for feedback</tspan></text></g><g class="n llm"><rect x="190" y="700" width="260" height="58" rx="14"/><text x="320" y="729" text-anchor="middle"><tspan x="320" dy="0.35em">classify_feedback</tspan></text></g><g class="n code"><rect x="190" y="790" width="260" height="58" rx="14"/><text x="320" y="819" text-anchor="middle"><tspan x="320" dy="-0.25em">record_round:</tspan><tspan x="320" dy="1.25em">save the revision</tspan></text></g><g class="n data"><rect x="190" y="880" width="260" height="58" rx="14"/><text x="320" y="909" text-anchor="middle"><tspan x="320" dy="-0.25em">Done or cancel: the</tspan><tspan x="320" dy="1.25em">conversation ends</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 488 V516" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 578 V606" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 668 V696" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 758 V786" marker-end="url(#tip-dg-drafting)"/><path class="a " d="M320 848 V876" marker-end="url(#tip-dg-drafting)"/><text class="t" x="330" y="510" text-anchor="start">approve</text><path class="a " d="M450 459 H520 V279 H454" marker-end="url(#tip-dg-drafting)"/><text class="t" x="530" y="373" text-anchor="start">revise</text><path class="a " d="M450 804 H520 V639 H454" marker-end="url(#tip-dg-drafting)"/><text class="t" x="530" y="733" text-anchor="start">wait</text><g class="n store"><rect x="580" y="810" width="260" height="58" rx="14"/><text x="710" y="839" text-anchor="middle"><tspan x="710" dy="-0.25em">Long-term memory:</tspan><tspan x="710" dy="1.25em">draft revisions</tspan></text></g><path class="a " d="M450 834 H576" marker-end="url(#tip-dg-drafting)"/><path class="a loop" d="M190 830 H150 V549 H186" marker-end="url(#tip-dg-drafting)"/><text class="t" x="138" y="660" text-anchor="middle" transform="rotate(-90 138 660)">rewrite</text><path class="a loop" d="M190 808 H100 V279 H186" marker-end="url(#tip-dg-drafting)"/><text class="t" x="88" y="540" text-anchor="middle" transform="rotate(-90 88 540)">replan</text></svg>
+      <figcaption>Drafting graph. Every round of feedback is recorded before the graph decides what to do next.</figcaption>
+    </figure>
+  </section>
+
+  <section id="scoring">
+    <p class="label reveal"><a href="#scoring">Scoring</a></p>
+    <h2 class="reveal">Hybrid qualification: LLM judgment and deterministic scoring</h2>
+    <p class="reveal">Each company is scored on seven dimensions. The LLM judges four that require reading comprehension. Code computes three from lookup tables in configuration, so the computed scores are deterministic given the same inputs, configuration, and reference time.</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>Owner</th><th>How it is produced</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Category fit</td><td><span class="who llm">LLM</span></td><td>Judged from the collected post evidence, with a verbatim quote</td></tr>
+          <tr><td>Signal strength</td><td><span class="who llm">LLM</span></td><td>How firm the event is: a finished campaign ranks above a stated vision</td></tr>
+          <tr><td>Seniority of the speaker</td><td><span class="who llm">LLM</span></td><td>The speaker's apparent decision-making authority</td></tr>
+          <tr><td>Order-size fit</td><td><span class="who llm">LLM</span></td><td>Estimates whether a potential order aligns with the seller's volume requirements</td></tr>
+          <tr><td>Recency</td><td><span class="who code">Code</span></td><td>Days since the event, from a lookup table</td></tr>
+          <tr><td>Reachability</td><td><span class="who code">Code</span></td><td>Whether a domain or a LinkedIn company page is known</td></tr>
+          <tr><td>Corroboration</td><td><span class="who code">Code</span></td><td>Number of distinct supporting events for the same company, capped</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="reveal">Two-stage qualification</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Coarse ranking.</strong> A larger model, <code>gpt-6.2-sol</code>, scores the remaining company clusters using the collected post evidence.</li>
+      <li class="reveal"><strong>Verification.</strong> For the top-ranked companies, the agent retrieves the company profile and the homepage and evaluates the company once more against a stricter buyer definition. Only companies that pass the verification stage are delivered to Slack.</li>
+    </ol>
+    <p class="reveal">Ranking first keeps the cost of profile and homepage lookups proportional to the number of promising companies, not to the number of posts.</p>
+    <h3 class="reveal">Controls on LLM output</h3>
+    <p class="reveal">The general guardrail pattern is described in the <a href="oem-quote-agent.html#guardrails">OEM/ODM Quoting Agent case study</a>. These are the controls specific to this project.</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Owner</th><th>Control</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Qualify a company</td><td><span class="who llm">LLM</span></td><td>Must quote the post; code locates each quote in the stored text and re-asks only for the companies that failed</td></tr>
+          <tr><td>Draft search queries</td><td><span class="who llm">LLM</span></td><td>Code rejects unsupported syntax, banned terms, and over-long queries before anything runs</td></tr>
+          <tr><td>Interpret a reply</td><td><span class="who llm">LLM</span></td><td>Strict JSON Schema; a failed call fails the turn, and the next message retries it</td></tr>
+          <tr><td>Write outreach text</td><td><span class="who llm">LLM</span></td><td>Code checks numbers against the seller fact sheet, the greeting, the length limit, and first-person claims; failures are rewritten</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="review">
+    <p class="label reveal"><a href="#review">Human review</a></p>
+    <h2 class="reveal">Human-in-the-loop in Slack</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Lead cards.</strong> Each card shows the score breakdown, the verbatim evidence, the contacts found with their confidence and supporting evidence, and three actions: Contact, Not this time, and Do not contact.</li>
+      <li class="reveal"><strong>Search on request.</strong> A team member mentions the agent with what they are looking for. The agent asks a clarifying question if the request is too vague, drafts the search queries, shows the plan with a cost estimate, and waits for approval.</li>
+      <li class="reveal"><strong>Drafting in the thread.</strong> The agent asks what to write (an email, a LinkedIn message, a connection note, or an article), proposes a plan, writes the drafts, and revises them one by one as the reviewer comments, until each draft is final or dropped.</li>
+    </ol>
+  </section>
+
+  <section id="learning">
+    <p class="label reveal"><a href="#learning">Feedback-driven learning</a></p>
+    <h2 class="reveal">Long-term memory for preference learning</h2>
+    <p class="reveal">The agent records reviewer decisions and draft revisions in append-only tables and turns them into three kinds of memory. Each one is read back at a specific point in the next run.</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Memory</th><th>What it learns</th><th>What it changes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Query performance</td><td>How each search query has performed</td><td>The next query selection</td></tr>
+          <tr><td>Lead preferences</td><td>Which leads the sales team accepts and rejects</td><td>The next search plan</td></tr>
+          <tr><td>Writing preferences</td><td>How reviewers edit the drafts</td><td>The next outreach draft</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="num">
+      <li class="reveal"><strong>Query performance.</strong> Every query execution records how many posts it returned, how many each rule dropped, and how many companies were analyzed, qualified, and new. A query is ranked by a weighted sum of two Wilson lower bounds: the share of analyzed companies that qualified, and the share of companies that were new to the system. The lower bound accounts for sample size, so limited observations do not dominate the ranking. Queries with sustained results are promoted to the proven pool, and queries that keep returning noise are retired.</li>
+      <li class="reveal"><strong>Lead preferences.</strong> Contact, Not this time, and Do not contact verdicts are distilled into preference notes, such as company types the team consistently rejects. The planner retrieves these notes before it drafts new search queries.</li>
+      <li class="reveal"><strong>Writing preferences.</strong> Each draft revision records whether the reviewer accepted, rewrote, or dropped that version. A nightly job summarizes recurring edits into writing preferences, which the drafting graph retrieves before it plans the next draft.</li>
+    </ol>
+    <p class="reveal">A human-corrected label overrides a model-generated one, and companies marked Do not contact are excluded from future discovery runs.</p>
+  </section>
+
+  <section id="decisions">
+    <p class="label reveal"><a href="#decisions">Design decisions</a></p>
+    <h2 class="reveal">Decisions and trade-offs</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Managed data API over browser automation.</strong> It removes the need for direct account login and reduces extraction maintenance, at the cost of vendor dependency and usage fees. The vendor sits behind one adapter interface, so it can be replaced without changing the pipeline.</li>
+      <li class="reveal"><strong>Rules before the model.</strong> Rule lists need curation, but they filter recognizable noise before any LLM scoring cost is incurred, and they keep recognized supplier advertisements and buying guides from reaching the scoring stage.</li>
+      <li class="reveal"><strong>Separate post-level and company-level filtering.</strong> A second gate adds complexity, but filtering out a company page no longer discards the customers that the page announces.</li>
+      <li class="reveal"><strong>LLM judgment and deterministic scoring.</strong> Splitting the score means more configuration to maintain, but dates, counts, and thresholds are reproducible, and every computed score points to a table row.</li>
+      <li class="reveal"><strong>Raw data retained.</strong> Storing every harvest as returned costs storage, but recorded datasets can be replayed without additional data acquisition cost.</li>
+      <li class="reveal"><strong>Usage accounting and a budget check.</strong> Recording the charge reported for every paid call adds implementation complexity, but it gives cost visibility, and a preflight check blocks a run whose estimated cost exceeds the remaining monthly allowance.</li>
+      <li class="reveal"><strong>Slack over a custom web app.</strong> Slack limits the interface to cards, buttons, and threads, but the sales team reviews leads in a tool it already uses.</li>
+    </ol>
+  </section>
+
+  <section id="impact">
+    <p class="label reveal"><a href="#impact">Impact &amp; reliability</a></p>
+    <h2 class="reveal">Business impact, evidence integrity, engineering quality</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Business impact: 60+ hours saved per week and 3x outbound volume.</strong> Prospecting and first-draft writing, previously done by hand, are automated. The team reviews ranked leads and edits drafts.</li>
+      <li class="reveal"><strong>Evidence integrity: 100% of displayed evidence quotes verified against source text.</strong> Every quote on a lead card is the verbatim span found in the stored post, not the model's paraphrase.</li>
+      <li class="reveal"><strong>Engineering quality: 1,030 automated tests.</strong> Offline tests with mocked LLM, Apify, Slack, and database clients cover normalization, both rule gates, scoring, and both graphs, and run in under one minute. A layer-isolation check fails if the core imports Slack, a vendor, or the database driver.</li>
+    </ol>
+  </section>
+
+  <section id="repo">
+    <p class="label reveal"><a href="#repo">Public repository</a></p>
+    <h2 class="reveal">Public repository and production system</h2>
+    <p class="reveal">The public repository contains the pipeline code and its test suite, running on synthetic data in a different product domain. The production system runs on AWS for a real sales team.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Public repository:</strong> the discovery pipeline, both LangGraph state graphs, the Slack delivery layer, 13 SQL migrations, synthetic configuration and fixtures, and 1,030 automated tests.</li>
+      <li class="reveal"><strong>Production system, deployed on AWS:</strong> real search queries, rule lists, and scoring thresholds; two-stage qualification with company profile and homepage verification; and long-term memory built from the team's verdicts and draft edits.</li>
+    </ol>
+    <h3 class="reveal">Run the public version</h3>
+    <p class="reveal">It needs Python 3.12, a PostgreSQL database, an OpenAI API key, an Apify token, and a Slack app.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Install and test.</strong> Run <code>pip install -r requirements-dev.txt</code>, then <code>pytest</code>. All 1,030 tests run offline; no key is needed.</li>
+      <li class="reveal"><strong>Create the tables.</strong> <code>python -m scripts.migrate --apply</code></li>
+      <li class="reveal"><strong>Load the seed queries.</strong> <code>python -m scripts.seed_queries --apply</code></li>
+      <li class="reveal"><strong>Preview a run.</strong> <code>python -m triggers.scheduled_discovery --plan-only</code> shows the day's queries and spends nothing.</li>
+      <li class="reveal"><strong>Run.</strong> <code>python -m triggers.scheduled_discovery</code> runs the daily batch, and <code>python -m triggers.slack_buttons</code> starts the Slack process.</li>
+    </ol>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/b2b-lead-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="stack">
+    <p class="label reveal"><a href="#stack">Tech stack</a></p>
+    <h2 class="reveal">Built with</h2>
+    <ol class="num">
+      <li class="reveal"><strong>AI &amp; Agents:</strong> LangGraph (two state graphs, conditional routing, human-in-the-loop interrupts, checkpointing), long-term memory, OpenAI API with structured outputs (JSON Schema), prompt engineering, output validation with targeted retry</li>
+      <li class="reveal"><strong>Programming:</strong> Python, SQL</li>
+      <li class="reveal"><strong>Data collection:</strong> Apify actors behind an adapter interface, recorded-dataset replay</li>
+      <li class="reveal"><strong>Database:</strong> PostgreSQL, SQL migrations, YAML-driven rules and scoring</li>
+      <li class="reveal"><strong>Integrations:</strong> Slack (Bolt, Socket Mode, Block Kit)</li>
+      <li class="reveal"><strong>Cloud &amp; DevOps:</strong> AWS, Git</li>
+      <li class="reveal"><strong>Testing:</strong> pytest, 1,030 offline tests with mocked LLM responses, layer-isolation check</li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Luna Yue · AI Engineer · luna369yue@gmail.com</div>
+</footer>
+
+<script src="../site.js?v=41" defer></script>
+</body>
+</html>

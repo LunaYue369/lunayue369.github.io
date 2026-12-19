@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMB Cold Outreach Agent · Multi-user outreach workflow with an LLM write-review loop · Luna Yue</title>
+<meta name="description" content="Case study by Luna Yue: a multi-user outreach workflow operated from Slack, with human-reviewed prospect lists, template routing, five LLM roles in a write-review loop, reply classification, and computed reports.">
+<link rel="canonical" href="https://lunayue369.github.io/projects/smb-outreach-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SMB Cold Outreach Agent · Luna Yue">
+<meta property="og:description" content="Multi-user outreach workflow: human-reviewed lists, five LLM roles, an LLM review gate, reply classification, and 170 offline tests.">
+<meta property="og:url" content="https://lunayue369.github.io/projects/smb-outreach-agent.html">
+<meta property="og:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luna Yue, AI Engineer: agentic AI systems for business automation and real-time voice AI">
+<meta property="og:site_name" content="Luna Yue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta name="theme-color" content="#07050f">
+<link rel="stylesheet" href="../style.css?v=41">
+</head>
+<body class="case">
+<div id="progress"></div>
+<div class="cloud pink c1" aria-hidden="true"></div>
+<div class="cloud violet c2" aria-hidden="true"></div>
+<div class="cloud violet c3" aria-hidden="true"></div>
+<div class="cloud pink c4" aria-hidden="true"></div>
+<div class="cloud pink c5" aria-hidden="true"></div>
+<div class="cloud violet c6" aria-hidden="true"></div>
+<div class="cloud pink c7" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="../">Luna Yue</a>
+    <nav aria-label="Sections">
+      <a href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<nav class="case-nav" aria-label="On this page">
+  <div class="wrap">
+    <a class="all" href="../#work">All projects</a>
+    <a href="#overview">Overview</a><a href="#workflow">Workflow</a><a href="#controls">Controls</a><a href="#replies">Replies</a><a href="#decisions">Decisions</a><a href="#impact">Impact</a><a href="#repo">Repository</a><a href="#stack">Tech stack</a>
+  </div>
+</nav>
+<div class="wrap narrow prose">
+
+  <section class="case-hero" id="overview">
+    <p class="kicker reveal"><span>Case study</span><span>Sales agent</span></p>
+    <h1 class="reveal">SMB Cold <span class="grad">Outreach Agent</span></h1>
+    <p class="label reveal"><a href="#overview">Overview</a></p>
+
+    <h3 class="reveal">Context</h3>
+    <p class="reveal">A salesperson who writes outreach email by hand does four jobs for every message: find a business, identify a contact address, learn enough about the business to say something specific, and write. Template-based outreach reduces the repetitive work but still needs research for business-specific personalization. A language model can personalize, but without controls it can invent a sender name, cite a statistic nobody measured, or greet a company with a placeholder.</p>
+
+    <h3 class="reveal">What I built</h3>
+    <p class="reveal">I built a <strong>multi-user outreach workflow</strong> for sales teams that sell to local businesses, operated from <strong>Slack</strong>. It collects business listings from Google Maps, selects contact addresses using extraction rules and domain-level validation, and saves each list for the salesperson to review. On the salesperson's command, <strong>five LLM roles</strong> handle research, writing, review, reply analysis, and report interpretation, while code controls recipient selection, template routing, greetings and signatures, and campaign execution. Emails are sent from the salesperson's own Gmail account, and replies are classified and reported.</p>
+    <p class="reveal">Unlike my signal-driven <a href="b2b-lead-agent.html">B2B Lead Discovery Agent</a>, this project focuses on operational campaign workflows: human-reviewed prospect lists, template routing, sender-specific execution, and reply reporting.</p>
+
+    <h3 class="reveal">Outcome</h3>
+    <p class="reveal">The production system contacted <strong>270+ local businesses in one campaign</strong>. The public repository presents the workflow with a synthetic seller, personas, and templates, and includes <strong>170 offline automated tests</strong>.</p>
+    <ul class="stats reveal">
+      <li><strong data-count="270" data-suffix="+">270+</strong>local businesses contacted in one production campaign</li>
+      <li><strong data-count="5">5</strong>LLM roles orchestrated in Python</li>
+      <li><strong data-count="3">3</strong>review rounds at most per draft</li>
+      <li><strong data-count="170">170</strong>automated tests in the public repository</li>
+    </ul>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/smb-outreach-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="workflow">
+    <p class="label reveal"><a href="#workflow">Workflow</a></p>
+    <h2 class="reveal">From a prospect command to a reply report</h2>
+    <p class="reveal">The system is a Python application with a Slack interface. Each salesperson is a Slack user with their own Gmail authorization, Drive folder, templates, send history, and usage ledger. The prospect history and the blocked-address list are shared across the team, so that repeated outreach to the same business is reduced.</p>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 1260" role="img" aria-labelledby="dg-outreach-title dg-outreach-desc"><title id="dg-outreach-title">Outreach workflow</title><desc id="dg-outreach-desc">A salesperson sends a prospect command in Slack. Code collects listings, removes businesses already in the team's history, and extracts and screens a contact address. The list is saved as a CSV in Drive, where the operator reviews it and starts the run. Code reads the template tag and skips unrecognized tags. For an AI template, a language model researches the company and writes a subject and body, code adds the configured greeting and signature, and an LLM review gate either passes the draft or returns it for a rewrite, for up to three rounds; a draft that does not pass is recorded and not sent. A static template fills in the first name without a model call. Emails are sent from the sender's Gmail with set intervals and a stop control. Replies are tracked and classified by rules, bounces go to a shared blocked-address list, replies classified as human are analyzed by a model, and results go to Slack notifications, computed reports and a usage ledger.</desc><defs><marker id="tip-dg-outreach" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n human"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ Prospect command</tspan><tspan x="320" dy="1.25em">in Slack</tspan></text></g><g class="n code"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="-0.25em">Collect listings, deduplicate</tspan><tspan x="320" dy="1.25em">against team history</tspan></text></g><g class="n code"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">Extract and screen</tspan><tspan x="320" dy="1.25em">a contact address</tspan></text></g><g class="n human"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ CSV in Drive: operator</tspan><tspan x="320" dy="1.25em">reviews, then starts the run</tspan></text></g><g class="n code"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="-0.25em">Read the template tag;</tspan><tspan x="320" dy="1.25em">skip unrecognized tags</tspan></text></g><g class="n llm"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">Research the company</tspan><tspan x="320" dy="1.25em">(cached by domain)</tspan></text></g><g class="n llm"><rect x="190" y="610" width="260" height="58" rx="14"/><text x="320" y="639" text-anchor="middle"><tspan x="320" dy="0.35em">Write subject and body</tspan></text></g><g class="n code"><rect x="190" y="700" width="260" height="58" rx="14"/><text x="320" y="729" text-anchor="middle"><tspan x="320" dy="-0.25em">Add configured greeting</tspan><tspan x="320" dy="1.25em">and signature</tspan></text></g><g class="n llm"><rect x="190" y="790" width="260" height="58" rx="14"/><text x="320" y="819" text-anchor="middle"><tspan x="320" dy="0.35em">LLM review gate</tspan></text></g><g class="n code"><rect x="190" y="880" width="260" height="58" rx="14"/><text x="320" y="909" text-anchor="middle"><tspan x="320" dy="-0.25em">Send from the sender's Gmail:</tspan><tspan x="320" dy="1.25em">set intervals, stop control</tspan></text></g><g class="n code"><rect x="190" y="970" width="260" height="58" rx="14"/><text x="320" y="999" text-anchor="middle"><tspan x="320" dy="0.35em">Track and classify replies</tspan></text></g><g class="n llm"><rect x="190" y="1060" width="260" height="58" rx="14"/><text x="320" y="1089" text-anchor="middle"><tspan x="320" dy="-0.25em">Analyze replies</tspan><tspan x="320" dy="1.25em">classified as human</tspan></text></g><g class="n data"><rect x="190" y="1150" width="260" height="58" rx="14"/><text x="320" y="1179" text-anchor="middle"><tspan x="320" dy="-0.25em">Slack notifications, computed</tspan><tspan x="320" dy="1.25em">reports, usage ledger</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 488 V516" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 578 V606" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 668 V696" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 758 V786" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 848 V876" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 938 V966" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 1028 V1056" marker-end="url(#tip-dg-outreach)"/><path class="a " d="M320 1118 V1146" marker-end="url(#tip-dg-outreach)"/><text class="t" x="330" y="510" text-anchor="start">AI template</text><text class="t" x="330" y="870" text-anchor="start">passed</text><g class="n code"><rect x="580" y="520" width="260" height="58" rx="14"/><text x="710" y="549" text-anchor="middle"><tspan x="710" dy="-0.25em">Static template:</tspan><tspan x="710" dy="1.25em">fill in the first name</tspan></text></g><path class="a " d="M450 459 H710 V516" marker-end="url(#tip-dg-outreach)"/><text class="t" x="720" y="480" text-anchor="start">static</text><path class="a " d="M840 549 H870 V909 H454" marker-end="url(#tip-dg-outreach)"/><path class="a loop" d="M450 804 H520 V639 H454" marker-end="url(#tip-dg-outreach)"/><text class="t" x="530" y="733" text-anchor="start">not passed, under 3 rounds</text><g class="n data"><rect x="580" y="805" width="260" height="58" rx="14"/><text x="710" y="834" text-anchor="middle"><tspan x="710" dy="-0.25em">Not passed after 3 rounds:</tspan><tspan x="710" dy="1.25em">recorded, not sent</tspan></text></g><path class="a " d="M450 834 H576" marker-end="url(#tip-dg-outreach)"/><g class="n data"><rect x="580" y="970" width="260" height="58" rx="14"/><text x="710" y="999" text-anchor="middle"><tspan x="710" dy="-0.25em">Bounces: shared</tspan><tspan x="710" dy="1.25em">blocked-address list</tspan></text></g><path class="a " d="M450 999 H576" marker-end="url(#tip-dg-outreach)"/></svg>
+      <figcaption>The outreach workflow. The operator reviews the list and starts the run; the review gate is an LLM step, and static templates follow a separate path.</figcaption>
+    </figure>
+    <h3 class="reveal">Challenges and solutions</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Scraped pages contain many unusable addresses.</strong> Placeholders, tracking hashes, <code>noreply@</code> addresses, and third-party addresses appear next to the real contact. <span class="fix"><b>Solution</b> Code scores each candidate by where it was found and whether it matches the company's domain, removes known junk patterns, and applies a domain-level MX check as a screening rule.</span></li>
+      <li class="reveal"><strong>Repeated outreach to the same business should be minimized.</strong> <span class="fix"><b>Solution</b> Prospects are deduplicated against the team's history on website domain, phone number, or name plus city, and a salesperson's run skips addresses that the salesperson has already emailed.</span></li>
+      <li class="reveal"><strong>A list and its template need a human decision.</strong> <span class="fix"><b>Solution</b> Prospecting writes a CSV to the salesperson's Drive folder with the template name in the file name. The salesperson reviews the list and starts the campaign explicitly, and a file with a missing or unrecognized template tag is skipped with a message.</span></li>
+      <li class="reveal"><strong>Generated drafts vary in quality and can include invented identity details.</strong> <span class="fix"><b>Solution</b> The greeting and signature come from configuration, code removes a greeting, sign-off, or postscript that the model adds, and an LLM review gate returns each draft for a rewrite for up to three review rounds. A draft that does not pass is recorded and not sent.</span></li>
+    </ol>
+  </section>
+
+  <section id="controls">
+    <p class="label reveal"><a href="#controls">Controls</a></p>
+    <h2 class="reveal">What the model does, what code does, and what the operator decides</h2>
+    <p class="reveal">The general principle, in which the model interprets and generates and code constrains and validates, is described in the <a href="oem-quote-agent.html#guardrails">OEM/ODM Quoting Agent case study</a>. This table lists the controls specific to this workflow.</p>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Owner</th><th>Control</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Recipients and template</td><td><span class="who code">Code</span> + operator</td><td>Deduplication against team history, sender-specific send history, operator-reviewed list, template read from the file name</td></tr>
+          <tr><td>Research and drafting</td><td><span class="who llm">LLM</span></td><td>Layered prompts; research returned as JSON with fixed keys and validated before it is cached</td></tr>
+          <tr><td>Draft validation and review</td><td><span class="who code">Code</span> + <span class="who llm">LLM</span></td><td>Configured greeting and signature; a draft without a subject line fails; an unparseable review verdict counts as a rejection</td></tr>
+          <tr><td>Campaign execution</td><td><span class="who code">Code</span> + operator</td><td>Explicit start, configured send intervals, and a stop control that is checked before each send</td></tr>
+          <tr><td>Replies and reporting</td><td><span class="who code">Code</span> + <span class="who llm">LLM</span></td><td>Rule-based classification first; statistics computed in code and supplied to the reporting role</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="reveal">Layered prompts</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Shared product context.</strong> One file holds the product facts, so a change is made in one place.</li>
+      <li class="reveal"><strong>Role instructions.</strong> Each of the five LLM roles has its own instruction file.</li>
+      <li class="reveal"><strong>Per-salesperson, per-template files.</strong> Each file states only what differs for that salesperson and template: the voice, the angle, and what to leave out.</li>
+      <li class="reveal"><strong>Static templates.</strong> A fixed template fills in the first name and follows a separate path without a model call or an LLM review.</li>
+    </ol>
+  </section>
+
+  <section id="replies">
+    <p class="label reveal"><a href="#replies">Replies &amp; reporting</a></p>
+    <h2 class="reveal">Reply handling and reports</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Rule-based classification first.</strong> Automated responses need different handling from human replies. Rules identify bounces, out-of-office notices, spam-related notices, and auto-replies without a model call.</li>
+      <li class="reveal"><strong>Model analysis for replies classified as human.</strong> The reply analyzer returns sentiment, intent, objections, and follow-up advice. Results, including opt-out requests and complaints, are surfaced in Slack for the operator.</li>
+      <li class="reveal"><strong>Bounce history.</strong> A bounced address is added to the shared blocked-address list, and three bounces block the domain in later prospecting runs.</li>
+      <li class="reveal"><strong>Reports computed in code.</strong> Reply rate by industry, subject line, email length, and time to reply are calculated from stored data. A separate command asks the reporting role to interpret those values.</li>
+      <li class="reveal"><strong>Usage ledger.</strong> Tokens and estimated cost are recorded by campaign and step, and administrators see the whole team.</li>
+    </ol>
+  </section>
+
+  <section id="decisions">
+    <p class="label reveal"><a href="#decisions">Design decisions</a></p>
+    <h2 class="reveal">Decisions and trade-offs</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Configured identity fields.</strong> Fixed greetings and signatures limit generation flexibility, but they keep those fields tied to configuration.</li>
+      <li class="reveal"><strong>A reviewable file as the checkpoint.</strong> A CSV requires manual handling, but it keeps prospect selection in tools the sales team already uses.</li>
+      <li class="reveal"><strong>Explicit template validation.</strong> An earlier version fell back to a default template when the file name had no tag. Rejecting unrecognized tags adds an operator step, but it prevents a silent fallback to an unintended template.</li>
+      <li class="reveal"><strong>Additive prompts.</strong> There are more configuration files to maintain, in exchange for reusable shared context and salesperson-specific instructions.</li>
+      <li class="reveal"><strong>Item-level failure handling and shared records.</strong> A failed item is retried a bounded number of times and then recorded, which can leave gaps in a campaign, but the campaign continues with the other businesses. Shared bounce history widens the scope of a block, but later campaigns can reuse it.</li>
+    </ol>
+  </section>
+
+  <section id="impact">
+    <p class="label reveal"><a href="#impact">Impact &amp; scope</a></p>
+    <h2 class="reveal">Production use, review, tests, and limitations</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Production use: 270+ local businesses contacted in one production campaign.</strong> Prospecting, research, writing, review, and sending ran from Slack commands.</li>
+      <li class="reveal"><strong>Review gate: AI-generated drafts pass an LLM review before sending.</strong> Drafts that do not pass after three review rounds are recorded and not sent. Static templates follow a separate path.</li>
+      <li class="reveal"><strong>Tests: 170 offline automated tests in the public repository.</strong> They cover campaign execution, stop handling, address screening, deduplication, template routing, review logic, reply classification, and reporting, with a scripted LLM client and an in-memory database.</li>
+      <li class="reveal"><strong>Scope and limitations.</strong> This implementation does not automatically insert the sender's postal address or an opt-out notice, and opt-out requests are surfaced for the operator, not enforced by code. It is not a compliance-ready sending system. Any live use requires verification of the applicable legal and provider requirements.</li>
+    </ol>
+  </section>
+
+  <section id="repo">
+    <p class="label reveal"><a href="#repo">Public repository</a></p>
+    <h2 class="reveal">Public repository and production system</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Public repository:</strong> prospecting, address extraction and scoring, the blocked-address list, the five LLM roles and their layered prompts, the campaign pipeline, Gmail sending, reply tracking, reports, the Slack interface, and 170 tests added for the repository version.</li>
+      <li class="reveal"><strong>Production system:</strong> real product material, real salespeople and templates, and campaign history.</li>
+      <li class="reveal"><strong>Test boundaries:</strong> the Google OAuth flow, the Drive client, and the scraper integration are stubbed in offline tests and are not validated through live integration tests.</li>
+    </ol>
+    <h3 class="reveal">Run the tests</h3>
+    <p class="reveal">With Python 3.10+, run <code>pip install -r requirements.txt -r requirements-dev.txt</code>, then <code>pytest</code>. All 170 tests run offline without a live campaign.</p>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/smb-outreach-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="stack">
+    <p class="label reveal"><a href="#stack">Tech stack</a></p>
+    <h2 class="reveal">Built with</h2>
+    <ol class="num">
+      <li class="reveal"><strong>AI &amp; Agents:</strong> five LLM roles orchestrated in Python, write-review loop with feedback and bounded retries, layered prompts per user and template, OpenAI API with JSON outputs, prompt engineering</li>
+      <li class="reveal"><strong>Integrations:</strong> Slack (Bolt, Socket Mode, Block Kit), Gmail API, Google Drive API, per-user OAuth</li>
+      <li class="reveal"><strong>Prospecting:</strong> Google Maps scraper, BeautifulSoup, dnspython for MX checks</li>
+      <li class="reveal"><strong>Data:</strong> Firestore, JSON files, pandas</li>
+      <li class="reveal"><strong>Concurrency:</strong> thread pools for research, writing, and reply analysis; per-user background threads</li>
+      <li class="reveal"><strong>Testing:</strong> pytest, 170 offline tests with scripted LLM and in-memory database fakes</li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Luna Yue · AI Engineer · luna369yue@gmail.com</div>
+</footer>
+
+<script src="../site.js?v=41" defer></script>
+</body>
+</html>

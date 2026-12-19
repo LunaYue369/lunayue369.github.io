@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Toxic Comment Moderation Research · Human-AI collaboration study with GPT-4o explanations · Luna Yue</title>
+<meta name="description" content="Case study by Luna Yue: a graduate research project on how GPT-4o labels and explanations change human toxic comment moderation, with a within-subjects study, per-category F1 results, and a classifier and chatbot prototype.">
+<link rel="canonical" href="https://lunayue369.github.io/projects/toxic-comment-moderation-research.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Toxic Comment Moderation Research · Luna Yue">
+<meta property="og:description" content="Human-AI collaboration research: a within-subjects study of GPT-4o labels and explanations in toxic comment moderation, plus a classifier and chatbot prototype.">
+<meta property="og:url" content="https://lunayue369.github.io/projects/toxic-comment-moderation-research.html">
+<meta property="og:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luna Yue, AI Engineer: agentic AI systems for business automation and real-time voice AI">
+<meta property="og:site_name" content="Luna Yue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta name="theme-color" content="#07050f">
+<link rel="stylesheet" href="../style.css?v=41">
+</head>
+<body class="case">
+<div id="progress"></div>
+<div class="cloud pink c1" aria-hidden="true"></div>
+<div class="cloud violet c2" aria-hidden="true"></div>
+<div class="cloud violet c3" aria-hidden="true"></div>
+<div class="cloud pink c4" aria-hidden="true"></div>
+<div class="cloud pink c5" aria-hidden="true"></div>
+<div class="cloud violet c6" aria-hidden="true"></div>
+<div class="cloud pink c7" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="../">Luna Yue</a>
+    <nav aria-label="Sections">
+      <a href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<nav class="case-nav" aria-label="On this page">
+  <div class="wrap">
+    <a class="all" href="../#work">All projects</a>
+    <a href="#overview">Overview</a><a href="#design">Study design</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#classifier">Classifier</a><a href="#limitations">Limitations</a><a href="#stack">Tech stack</a>
+  </div>
+</nav>
+<div class="wrap narrow prose">
+
+  <section class="case-hero" id="overview">
+    <p class="kicker reveal"><span>Case study</span><span>ML research</span></p>
+    <h1 class="reveal">AI Toxic Comment <span class="grad">Moderation Research</span></h1>
+    <p class="label reveal"><a href="#overview">Overview</a></p>
+
+    <h3 class="reveal">Research question</h3>
+    <p class="reveal">Moderation teams cannot review every comment by hand, and automated classifiers miss context. This project asked how human labeling decisions change after people review a language model's labels and short explanations, and how they report their trust in the AI afterward.</p>
+
+    <h3 class="reveal">What I did</h3>
+    <p class="reveal">I led a five-person graduate course research project (CS 568, University of Illinois Urbana-Champaign, March to May 2025) on <strong>human-AI collaboration</strong> in toxic comment moderation. We curated balanced samples from a public dataset of <strong>160K+ Wikipedia comments</strong>, generated labels and explanations with <strong>GPT-4o</strong> under a standardized prompt, and ran a <strong>within-subjects study with 30 participants</strong> who labeled the same comments before and after reviewing the AI output.</p>
+    <p class="reveal">As a separate implementation component, I trained Logistic Regression, SVM, and Neural Network classifiers on TF-IDF features and developed a <strong>moderation chatbot</strong> that combines the neural network's prediction with an LLM-generated explanation.</p>
+
+    <h3 class="reveal">Outcome</h3>
+    <p class="reveal">Human F1 was <strong>3.6% higher</strong> after AI assistance, and F1 rose in all six toxicity categories. The GPT-4o-only baseline still scored higher than both human conditions. Participants reported that explanations helped them notice subtle toxicity, and also that the model sometimes relied on surface keywords. In the classifier component, the neural network reached <strong>98% classification accuracy</strong>.</p>
+    <ul class="stats reveal">
+      <li><strong data-count="3.6" data-suffix="%">3.6%</strong>human F1 after AI assistance</li>
+      <li><strong data-count="30">30</strong>study participants</li>
+      <li><strong data-count="6">6</strong>toxicity labels evaluated</li>
+      <li><strong data-count="98" data-suffix="%">98%</strong>accuracy of the neural network classifier</li>
+    </ul>
+  </section>
+
+  <section id="design">
+    <p class="label reveal"><a href="#design">Study design</a></p>
+    <h2 class="reveal">Unassisted labeling, AI-assisted re-labeling, and a model baseline</h2>
+    <p class="reveal">The evaluation compares unassisted human labeling, AI-assisted re-labeling of the same comments, and a GPT-4o-only baseline.</p>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 620" role="img" aria-labelledby="dg-study-title dg-study-desc"><title id="dg-study-title">Study design</title><desc id="dg-study-desc">Each participant receives 20 sampled comments. In stage 1 the participant labels them alone. GPT-4o labels the same comments on six categories and writes a short explanation. In stage 2 the participant reads the AI labels and explanations without changing anything. In stage 3 the participant labels the same comments again. Stage 4 is an exit survey. Human-only, human-with-AI, and GPT-4o-only labels are each scored against the dataset's reference annotations.</desc><defs><marker id="tip-dg-study" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28" text-anchor="start">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28" text-anchor="start">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28" text-anchor="start">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28" text-anchor="start">Data</text><g class="n code"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">Sample 20 comments</tspan><tspan x="320" dy="1.25em">per participant</tspan></text></g><g class="n human"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="-0.25em">Stage 1: label the</tspan><tspan x="320" dy="1.25em">comments alone</tspan></text></g><g class="n human"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">Stage 2: read AI labels</tspan><tspan x="320" dy="1.25em">and explanations</tspan></text></g><g class="n human"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="-0.25em">Stage 3: label the same</tspan><tspan x="320" dy="1.25em">comments again</tspan></text></g><g class="n human"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="0.35em">Stage 4: exit survey</tspan></text></g><g class="n code"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">Score each condition against</tspan><tspan x="320" dy="1.25em">reference annotations</tspan></text></g><g class="n llm"><rect x="580" y="250" width="260" height="58" rx="14"/><text x="710" y="279" text-anchor="middle"><tspan x="710" dy="-0.25em">GPT-4o: six labels and a</tspan><tspan x="710" dy="1.25em">short explanation</tspan></text></g><g class="n data"><rect x="580" y="520" width="260" height="58" rx="14"/><text x="710" y="549" text-anchor="middle"><tspan x="710" dy="0.35em">GPT-4o-only baseline</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip-dg-study)"/><path class="a " d="M320 218 V246" marker-end="url(#tip-dg-study)"/><path class="a " d="M320 308 V336" marker-end="url(#tip-dg-study)"/><path class="a " d="M320 398 V426" marker-end="url(#tip-dg-study)"/><path class="a " d="M320 488 V516" marker-end="url(#tip-dg-study)"/><path class="a " d="M450 99 H710 V246" marker-end="url(#tip-dg-study)"/><path class="a " d="M580 279 H454" marker-end="url(#tip-dg-study)"/><path class="a " d="M710 308 V516" marker-end="url(#tip-dg-study)"/><path class="a " d="M580 549 H454" marker-end="url(#tip-dg-study)"/><text class="t" x="720" y="130" text-anchor="start">same comments</text></svg>
+      <figcaption>The four study stages. The same comments are labeled before and after participants read the AI output, and GPT-4o's own labels serve as a baseline.</figcaption>
+    </figure>
+    <ol class="num">
+      <li class="reveal"><strong>Dataset.</strong> Comments come from the Toxic Comment Classification Challenge dataset. Each comment carries six binary labels: toxic, severe toxic, obscene, threat, insult, and identity hate. This is a multilabel task; the categories are not mutually exclusive.</li>
+      <li class="reveal"><strong>Sampling.</strong> Each participant received a randomly sampled set of 20 comments in shuffled order. Sampling limited the positive-to-negative balance of the toxic label to at most 65:35.</li>
+      <li class="reveal"><strong>Standardized prompt.</strong> GPT-4o received a moderator role, a behavioral definition of each category, an instruction to output one binary label per category with a one-to-two-sentence explanation, and a fixed output format for parsing.</li>
+      <li class="reveal"><strong>Four stages, within subjects.</strong> Participants labeled the comments alone, read the AI labels and explanations without changing anything, labeled the same comments again, and completed an eight-question exit survey.</li>
+      <li class="reveal"><strong>Measures.</strong> Accuracy, precision, recall, and F1 per category against the dataset's reference annotations, and Likert and open-ended survey questions on label changes, helpfulness, and trust.</li>
+    </ol>
+  </section>
+
+  <section id="results">
+    <p class="label reveal"><a href="#results">Results</a></p>
+    <h2 class="reveal">Higher human scores after AI assistance, and a stronger model baseline</h2>
+    <div class="table-scroll reveal">
+      <table>
+        <thead>
+          <tr><th>Category (F1)</th><th>Human only</th><th>Human with AI</th><th>GPT-4o only</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Toxic</td><td>0.73</td><td>0.75</td><td>0.91</td></tr>
+          <tr><td>Severe toxic</td><td>0.10</td><td>0.14</td><td>0.35</td></tr>
+          <tr><td>Obscene</td><td>0.43</td><td>0.50</td><td>0.85</td></tr>
+          <tr><td>Threat</td><td>0.10</td><td>0.11</td><td>0.40</td></tr>
+          <tr><td>Insult</td><td>0.54</td><td>0.56</td><td>0.67</td></tr>
+          <tr><td>Identity hate</td><td>0.27</td><td>0.33</td><td>0.44</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal">Scores are the per-category results from the course report, rounded for display. The report includes no significance tests or confidence intervals, so the differences are descriptive.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Human scores were higher after AI assistance.</strong> F1 increased in all six categories in this sample, with the largest observed gains for obscene, identity hate, and severe toxic. The change for threat was very small.</li>
+      <li class="reveal"><strong>The GPT-4o-only baseline had the highest F1 in every category.</strong> I report this result as measured. Offline F1 does not cover accountability, appeals, or the cost of wrong decisions, so it is not an argument for removing human review.</li>
+      <li class="reveal"><strong>Participants reported changing labels selectively.</strong> Most said that they changed labels rarely or sometimes. When they did, the predominant change was adding a toxicity label; no respondent identified removing labels as their main change.</li>
+      <li class="reveal"><strong>Participants found the explanations helpful, and several reported increased trust.</strong> Most participants rated the explanations slightly or moderately helpful, and several reported increased trust in the AI's decisions after reading them.</li>
+    </ol>
+  </section>
+
+  <section id="findings">
+    <p class="label reveal"><a href="#findings">Findings</a></p>
+    <h2 class="reveal">How explanations helped and where they misled</h2>
+    <p class="reveal">These findings come from the open-ended survey answers. They describe what participants reported, not a measured effect of explanations alone.</p>
+    <h3 class="reveal">Where explanations helped</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Contextual knowledge.</strong> Participants reported that explanations helped them recognize historical or social meanings of terms that they had not read as targeting a group.</li>
+      <li class="reveal"><strong>Subtle toxicity cues.</strong> Explanations prompted participants to reconsider sarcasm, passive aggression, and dismissive tone.</li>
+      <li class="reveal"><strong>Familiarity.</strong> Some participants reported reconsidering language that they had come to treat as normal.</li>
+    </ol>
+    <h3 class="reveal">Where explanations misled</h3>
+    <ol class="num">
+      <li class="reveal"><strong>Surface keywords.</strong> Observed errors included overreliance on profanity, legal phrases, and identity-related words, without enough attention to intent.</li>
+      <li class="reveal"><strong>Missing conversation context.</strong> Each comment was judged in isolation, which created ambiguity around quoted speech and around comments that could be part of ongoing harassment.</li>
+    </ol>
+    <p class="reveal">This study informed my later approach to AI system design: model output should support a decision, with explicit validation and human oversight where the decision matters. The <a href="oem-quote-agent.html#guardrails">OEM/ODM Quoting Agent case study</a> shows that approach in a production system.</p>
+  </section>
+
+  <section id="classifier">
+    <p class="label reveal"><a href="#classifier">Classifier</a></p>
+    <h2 class="reveal">Classifier and chatbot prototype</h2>
+    <p class="reveal">This component is separate from the human study above and is not part of its results.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Model comparison.</strong> I trained Logistic Regression, SVM, and Neural Network classifiers on TF-IDF features from the same dataset.</li>
+      <li class="reveal"><strong>Evaluation.</strong> The neural network classifier reached 98% classification accuracy.</li>
+      <li class="reveal"><strong>Prototype.</strong> The moderation chatbot classifies a comment with the neural network and returns the result with an LLM-generated explanation. The explanation is written for the user; it is not a trace of the classifier's internal reasoning.</li>
+    </ol>
+  </section>
+
+  <section id="limitations">
+    <p class="label reveal"><a href="#limitations">Limitations</a></p>
+    <h2 class="reveal">What the study does and does not show</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Small sample.</strong> The participant pool is small and each participant labeled 20 comments, so the findings are descriptive and do not generalize to professional moderators or other platforms.</li>
+      <li class="reveal"><strong>Labels and explanations arrived together, in a fixed order.</strong> Participants saw AI labels and explanations at the same time and always after their own first pass. The separate effects of explanations, labels, and repeated labeling cannot be isolated.</li>
+      <li class="reveal"><strong>Isolated comments.</strong> Comments were shown without their conversation, which limits both human and model judgment of intent.</li>
+      <li class="reveal"><strong>Subjective reference labels.</strong> Toxicity annotation depends on the annotator and the culture, so the dataset labels are a reference rather than absolute truth.</li>
+    </ol>
+    <p class="reveal">A natural follow-up, not evaluated in this study, is an AI-first workflow in which a person approves or rejects the model's labels.</p>
+  </section>
+
+  <section id="stack">
+    <p class="label reveal"><a href="#stack">Tech stack</a></p>
+    <h2 class="reveal">Tech stack</h2>
+    <ol class="num">
+      <li class="reveal"><strong>LLM:</strong> GPT-4o through the OpenAI API, standardized prompts for labels and explanations</li>
+      <li class="reveal"><strong>Machine learning:</strong> Logistic Regression, SVM, and Neural Network classifiers, TF-IDF features, multilabel classification metrics</li>
+      <li class="reveal"><strong>Research methods:</strong> within-subjects study design, Likert and open-ended survey analysis</li>
+      <li class="reveal"><strong>Programming:</strong> Python</li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Luna Yue · AI Engineer · luna369yue@gmail.com</div>
+</footer>
+
+<script src="../site.js?v=41" defer></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Cascade pipeline architecture">
+<defs>
+  <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0.3">
+    <stop offset="0" stop-color="#ff7ac8"/><stop offset="0.6" stop-color="#a587ff"/><stop offset="1" stop-color="#7cb7ff"/>
+  </linearGradient>
+  <radialGradient id="cloudA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff7ac8" stop-opacity="0.16"/><stop offset="1" stop-color="#ff7ac8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cloudB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#a587ff" stop-opacity="0.18"/><stop offset="1" stop-color="#a587ff" stop-opacity="0"/></radialGradient>
+  <filter id="blur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+  <marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+  <marker id="tail" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#07050f"/>
+<ellipse cx="260" cy="120" rx="520" ry="300" fill="url(#cloudA)"/>
+<ellipse cx="1380" cy="760" rx="560" ry="320" fill="url(#cloudB)"/>
+<circle cx="518" cy="136" r="0.6" fill="#fff" opacity="0.15"/>
+<circle cx="857" cy="329" r="0.6" fill="#fff" opacity="0.47"/>
+<circle cx="344" cy="77" r="1.3" fill="#fff" opacity="0.15"/>
+<circle cx="145" cy="382" r="0.6" fill="#fff" opacity="0.48"/>
+<circle cx="1009" cy="525" r="0.6" fill="#fff" opacity="0.34"/>
+<circle cx="635" cy="879" r="0.6" fill="#fff" opacity="0.33"/>
+<circle cx="213" cy="377" r="0.6" fill="#fff" opacity="0.34"/>
+<circle cx="896" cy="614" r="0.6" fill="#fff" opacity="0.34"/>
+<circle cx="1022" cy="335" r="0.6" fill="#fff" opacity="0.33"/>
+<circle cx="990" cy="447" r="1.3" fill="#fff" opacity="0.42"/>
+<circle cx="745" cy="831" r="1.0" fill="#fff" opacity="0.23"/>
+<circle cx="1271" cy="629" r="0.8" fill="#fff" opacity="0.15"/>
+<circle cx="480" cy="446" r="1.0" fill="#fff" opacity="0.40"/>
+<circle cx="461" cy="882" r="0.6" fill="#fff" opacity="0.31"/>
+<circle cx="264" cy="308" r="1.3" fill="#fff" opacity="0.28"/>
+<circle cx="1539" cy="70" r="1.0" fill="#fff" opacity="0.25"/>
+<circle cx="560" cy="447" r="1.3" fill="#fff" opacity="0.15"/>
+<circle cx="150" cy="243" r="0.6" fill="#fff" opacity="0.14"/>
+<circle cx="1122" cy="582" r="1.3" fill="#fff" opacity="0.23"/>
+<circle cx="617" cy="602" r="0.6" fill="#fff" opacity="0.48"/>
+<circle cx="569" cy="550" r="1.3" fill="#fff" opacity="0.14"/>
+<circle cx="1229" cy="116" r="0.8" fill="#fff" opacity="0.27"/>
+<circle cx="1467" cy="447" r="0.8" fill="#fff" opacity="0.29"/>
+<circle cx="879" cy="795" r="1.3" fill="#fff" opacity="0.45"/>
+<circle cx="445" cy="374" r="1.0" fill="#fff" opacity="0.38"/>
+<circle cx="609" cy="208" r="0.6" fill="#fff" opacity="0.19"/>
+<circle cx="371" cy="210" r="1.3" fill="#fff" opacity="0.44"/>
+<circle cx="292" cy="254" r="0.8" fill="#fff" opacity="0.28"/>
+<circle cx="591" cy="510" r="0.8" fill="#fff" opacity="0.38"/>
+<circle cx="825" cy="556" r="0.6" fill="#fff" opacity="0.29"/>
+<circle cx="1394" cy="857" r="1.3" fill="#fff" opacity="0.27"/>
+<circle cx="631" cy="433" r="1.3" fill="#fff" opacity="0.14"/>
+<circle cx="108" cy="188" r="0.8" fill="#fff" opacity="0.16"/>
+<circle cx="961" cy="92" r="0.8" fill="#fff" opacity="0.32"/>
+<circle cx="1518" cy="552" r="0.6" fill="#fff" opacity="0.45"/>
+<circle cx="983" cy="134" r="1.0" fill="#fff" opacity="0.48"/>
+<circle cx="964" cy="427" r="0.6" fill="#fff" opacity="0.44"/>
+<circle cx="1589" cy="419" r="1.3" fill="#fff" opacity="0.24"/>
+<circle cx="231" cy="675" r="1.0" fill="#fff" opacity="0.30"/>
+<circle cx="1107" cy="465" r="0.8" fill="#fff" opacity="0.48"/>
+<circle cx="845" cy="132" r="0.6" fill="#fff" opacity="0.41"/>
+<circle cx="477" cy="579" r="0.6" fill="#fff" opacity="0.38"/>
+<circle cx="418" cy="330" r="0.8" fill="#fff" opacity="0.26"/>
+<circle cx="356" cy="487" r="1.0" fill="#fff" opacity="0.36"/>
+<circle cx="981" cy="710" r="0.8" fill="#fff" opacity="0.43"/>
+<circle cx="1309" cy="666" r="0.8" fill="#fff" opacity="0.20"/>
+<circle cx="788" cy="658" r="0.6" fill="#fff" opacity="0.42"/>
+<circle cx="756" cy="174" r="1.0" fill="#fff" opacity="0.29"/>
+<circle cx="1499" cy="889" r="1.0" fill="#fff" opacity="0.15"/>
+<circle cx="163" cy="423" r="1.0" fill="#fff" opacity="0.20"/>
+<circle cx="999" cy="810" r="0.6" fill="#fff" opacity="0.30"/>
+<circle cx="1045" cy="720" r="0.6" fill="#fff" opacity="0.44"/>
+<circle cx="192" cy="350" r="0.8" fill="#fff" opacity="0.30"/>
+<circle cx="286" cy="710" r="1.0" fill="#fff" opacity="0.15"/>
+<circle cx="1514" cy="650" r="1.3" fill="#fff" opacity="0.27"/>
+<circle cx="1515" cy="652" r="0.8" fill="#fff" opacity="0.50"/>
+<circle cx="44" cy="532" r="1.3" fill="#fff" opacity="0.43"/>
+<circle cx="234" cy="744" r="1.3" fill="#fff" opacity="0.37"/>
+<circle cx="561" cy="494" r="0.8" fill="#fff" opacity="0.13"/>
+<circle cx="1279" cy="654" r="0.6" fill="#fff" opacity="0.32"/>
+<circle cx="1494" cy="390" r="0.8" fill="#fff" opacity="0.43"/>
+<circle cx="338" cy="227" r="1.0" fill="#fff" opacity="0.31"/>
+<circle cx="1222" cy="293" r="1.3" fill="#fff" opacity="0.44"/>
+<circle cx="97" cy="666" r="1.3" fill="#fff" opacity="0.37"/>
+<circle cx="1304" cy="465" r="0.8" fill="#fff" opacity="0.32"/>
+<circle cx="838" cy="17" r="1.3" fill="#fff" opacity="0.42"/>
+<circle cx="974" cy="698" r="0.8" fill="#fff" opacity="0.19"/>
+<circle cx="758" cy="653" r="0.6" fill="#fff" opacity="0.24"/>
+<circle cx="829" cy="500" r="0.6" fill="#fff" opacity="0.46"/>
+<circle cx="91" cy="172" r="0.6" fill="#fff" opacity="0.41"/>
+<circle cx="812" cy="506" r="0.6" fill="#fff" opacity="0.29"/>
+<circle cx="980" cy="455" r="0.8" fill="#fff" opacity="0.38"/>
+<circle cx="724" cy="480" r="1.3" fill="#fff" opacity="0.31"/>
+<circle cx="396" cy="471" r="1.0" fill="#fff" opacity="0.47"/>
+<circle cx="1428" cy="182" r="1.3" fill="#fff" opacity="0.17"/>
+<circle cx="195" cy="398" r="0.6" fill="#fff" opacity="0.38"/>
+<circle cx="685" cy="191" r="1.0" fill="#fff" opacity="0.42"/>
+<circle cx="1435" cy="139" r="1.0" fill="#fff" opacity="0.17"/>
+<circle cx="1413" cy="871" r="0.8" fill="#fff" opacity="0.40"/>
+<circle cx="151" cy="796" r="0.8" fill="#fff" opacity="0.50"/>
+<circle cx="1332" cy="145" r="1.3" fill="#fff" opacity="0.50"/>
+<circle cx="646" cy="379" r="1.0" fill="#fff" opacity="0.24"/>
+<circle cx="1155" cy="18" r="1.3" fill="#fff" opacity="0.29"/>
+<circle cx="29" cy="298" r="1.0" fill="#fff" opacity="0.31"/>
+<circle cx="103" cy="887" r="0.8" fill="#fff" opacity="0.49"/>
+<circle cx="168" cy="239" r="0.6" fill="#fff" opacity="0.46"/>
+<circle cx="290" cy="680" r="1.3" fill="#fff" opacity="0.44"/>
+<circle cx="1082" cy="851" r="1.3" fill="#fff" opacity="0.18"/>
+<circle cx="1471" cy="514" r="1.0" fill="#fff" opacity="0.15"/>
+<circle cx="92" cy="619" r="1.3" fill="#fff" opacity="0.46"/>
+<circle cx="430" cy="15" r="0.6" fill="#fff" opacity="0.42"/>
+<circle cx="134" cy="771" r="0.6" fill="#fff" opacity="0.22"/>
+<circle cx="195" cy="10" r="1.3" fill="#fff" opacity="0.47"/>
+<circle cx="429" cy="116" r="0.8" fill="#fff" opacity="0.48"/>
+<circle cx="1551" cy="236" r="0.8" fill="#fff" opacity="0.20"/>
+<circle cx="499" cy="275" r="0.8" fill="#fff" opacity="0.23"/>
+<circle cx="800" cy="160" r="1.0" fill="#fff" opacity="0.43"/>
+<circle cx="1591" cy="33" r="0.6" fill="#fff" opacity="0.40"/>
+<circle cx="882" cy="171" r="1.3" fill="#fff" opacity="0.21"/>
+<circle cx="715" cy="592" r="1.3" fill="#fff" opacity="0.37"/>
+<circle cx="873" cy="800" r="1.0" fill="#fff" opacity="0.38"/>
+<circle cx="1572" cy="308" r="0.8" fill="#fff" opacity="0.27"/>
+<circle cx="556" cy="49" r="0.8" fill="#fff" opacity="0.13"/>
+<circle cx="1001" cy="792" r="1.3" fill="#fff" opacity="0.18"/>
+<circle cx="135" cy="757" r="1.0" fill="#fff" opacity="0.35"/>
+<circle cx="1108" cy="41" r="0.8" fill="#fff" opacity="0.18"/>
+<circle cx="713" cy="237" r="1.0" fill="#fff" opacity="0.49"/>
+<circle cx="875" cy="220" r="1.0" fill="#fff" opacity="0.20"/>
+<circle cx="293" cy="302" r="0.6" fill="#fff" opacity="0.30"/>
+<circle cx="804" cy="181" r="0.6" fill="#fff" opacity="0.15"/>
+<circle cx="1307" cy="129" r="0.6" fill="#fff" opacity="0.27"/>
+<circle cx="479" cy="567" r="0.6" fill="#fff" opacity="0.34"/>
+<circle cx="847" cy="675" r="1.3" fill="#fff" opacity="0.41"/>
+<circle cx="1153" cy="445" r="1.0" fill="#fff" opacity="0.40"/>
+<circle cx="1029" cy="39" r="1.3" fill="#fff" opacity="0.40"/>
+<circle cx="1300" cy="125" r="0.6" fill="#fff" opacity="0.43"/>
+<circle cx="934" cy="804" r="0.8" fill="#fff" opacity="0.15"/>
+<circle cx="67" cy="573" r="0.6" fill="#fff" opacity="0.26"/>
+<circle cx="722" cy="46" r="0.6" fill="#fff" opacity="0.36"/>
+<circle cx="1089" cy="440" r="0.6" fill="#fff" opacity="0.29"/>
+<circle cx="112" cy="839" r="0.6" fill="#fff" opacity="0.37"/>
+<circle cx="106" cy="663" r="1.0" fill="#fff" opacity="0.43"/>
+<circle cx="1354" cy="211" r="0.8" fill="#fff" opacity="0.21"/>
+<circle cx="1040" cy="414" r="1.3" fill="#fff" opacity="0.15"/>
+<circle cx="1457" cy="259" r="0.6" fill="#fff" opacity="0.35"/>
+<circle cx="1028" cy="70" r="0.8" fill="#fff" opacity="0.25"/>
+<circle cx="1042" cy="624" r="0.8" fill="#fff" opacity="0.12"/>
+<circle cx="97" cy="242" r="0.6" fill="#fff" opacity="0.38"/>
+<circle cx="1081" cy="262" r="1.0" fill="#fff" opacity="0.30"/>
+<circle cx="746" cy="107" r="0.8" fill="#fff" opacity="0.24"/>
+<circle cx="137" cy="426" r="1.0" fill="#fff" opacity="0.29"/>
+<circle cx="1312" cy="871" r="1.3" fill="#fff" opacity="0.50"/>
+<circle cx="619" cy="825" r="0.8" fill="#fff" opacity="0.15"/>
+<circle cx="144" cy="673" r="1.0" fill="#fff" opacity="0.48"/>
+<circle cx="212" cy="738" r="1.0" fill="#fff" opacity="0.46"/>
+<circle cx="1125" cy="208" r="1.3" fill="#fff" opacity="0.27"/>
+<circle cx="255" cy="855" r="1.3" fill="#fff" opacity="0.27"/>
+<circle cx="1163" cy="375" r="1.3" fill="#fff" opacity="0.24"/>
+<circle cx="1344" cy="2" r="1.0" fill="#fff" opacity="0.44"/>
+<circle cx="192" cy="834" r="0.6" fill="#fff" opacity="0.46"/>
+<circle cx="464" cy="335" r="1.3" fill="#fff" opacity="0.27"/>
+<circle cx="1392" cy="69" r="1.3" fill="#fff" opacity="0.41"/>
+<circle cx="1367" cy="253" r="0.6" fill="#fff" opacity="0.44"/>
+<circle cx="457" cy="842" r="0.8" fill="#fff" opacity="0.49"/>
+<circle cx="698" cy="284" r="1.0" fill="#fff" opacity="0.42"/>
+<circle cx="684" cy="26" r="1.3" fill="#fff" opacity="0.47"/>
+<circle cx="1505" cy="494" r="0.6" fill="#fff" opacity="0.14"/>
+<circle cx="1172" cy="406" r="0.8" fill="#fff" opacity="0.36"/>
+<circle cx="458" cy="44" r="0.8" fill="#fff" opacity="0.18"/>
+<circle cx="664" cy="254" r="1.0" fill="#fff" opacity="0.40"/>
+<text x="80" y="62" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="600" fill="#ff7ac8" text-anchor="start" opacity="1" letter-spacing="0.16em">VOICE AI RECEPTIONIST · ARCHITECTURE A</text>
+<text x="80" y="112" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="750" fill="#f3eefb" text-anchor="start" opacity="1">Cascade pipeline</text>
+<text x="80" y="146" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#cfc6e2" text-anchor="start" opacity="1">Speech to text, text to a language model, text back to speech.</text>
+<rect x="1160" y="72" width="360" height="44" rx="22" fill="none" stroke="url(#grad)" stroke-width="1.6"/>
+<text x="1340" y="100" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="600" fill="#f3eefb" text-anchor="middle" opacity="1" letter-spacing="0.08em">ORIGINAL ARCHITECTURE</text>
+
+<rect x="80" y="186" width="300" height="92" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="230.0" y="228.0" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Caller</text>
+<text x="230.0" y="254.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">calls the business line</text>
+<rect x="460" y="186" width="300" height="92" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="610.0" y="228.0" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Phone number + SIP trunk</text>
+<text x="610.0" y="254.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">inbound call routing</text>
+<line x1="388" y1="232.0" x2="452" y2="232.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)" marker-start="url(#tail)"/>
+<rect x="840" y="186" width="300" height="92" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="990.0" y="228.0" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">LiveKit room</text>
+<text x="990.0" y="254.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">SIP in, WebRTC media</text>
+<line x1="768" y1="232.0" x2="832" y2="232.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)" marker-start="url(#tail)"/>
+<rect x="1220" y="186" width="300" height="92" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="1370.0" y="228.0" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Agent worker</text>
+<text x="1370.0" y="254.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">Python, one job per call</text>
+<line x1="1148" y1="232.0" x2="1212" y2="232.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)" marker-start="url(#tail)"/>
+<line x1="1370" y1="284" x2="1370" y2="326" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<text x="1356" y="308" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="13.5" font-weight="500" fill="#9a90b5" text-anchor="end" opacity="1">audio frames, both ways</text>
+<rect x="80" y="332" width="1440" height="296" rx="22" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)" stroke-width="1.4"/>
+<text x="110" y="366" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#9a90b5" text-anchor="start" opacity="1" letter-spacing="0.16em">THE VOICE LOOP, ONCE PER TURN</text>
+<rect x="130" y="392" width="290" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.3)" stroke-width="1.6"/>
+<text x="275.0" y="440.0" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">VAD + turn detection</text>
+<text x="275.0" y="466.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">when did the caller stop?</text>
+<rect x="480" y="392" width="290" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="#a587ff" stroke-width="1.6"/>
+<text x="625.0" y="428.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Speech to text</text>
+<text x="625.0" y="454.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">Deepgram</text>
+<text x="625.0" y="477.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">gpt-4o-transcribe</text>
+<line x1="426" y1="444.0" x2="474" y2="444.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<text x="450.0" y="432.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14" font-weight="500" fill="#9a90b5" text-anchor="middle" opacity="1" letter-spacing="0.08em">AUDIO</text>
+<rect x="830" y="392" width="290" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="#a587ff" stroke-width="1.6"/>
+<text x="975.0" y="428.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Language model</text>
+<text x="975.0" y="454.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">text in, text out</text>
+<text x="975.0" y="477.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">tool calls</text>
+<line x1="776" y1="444.0" x2="824" y2="444.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<text x="800.0" y="432.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14" font-weight="500" fill="#9a90b5" text-anchor="middle" opacity="1" letter-spacing="0.08em">TEXT</text>
+<rect x="1180" y="392" width="290" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="#a587ff" stroke-width="1.6"/>
+<text x="1325.0" y="428.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Text to speech</text>
+<text x="1325.0" y="454.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">ElevenLabs</text>
+<text x="1325.0" y="477.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">Fish Audio</text>
+<line x1="1126" y1="444.0" x2="1174" y2="444.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<text x="1150.0" y="432.0" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14" font-weight="500" fill="#9a90b5" text-anchor="middle" opacity="1" letter-spacing="0.08em">TEXT</text>
+<line x1="800.0" y1="454.0" x2="800.0" y2="526" stroke="#ff7ac8" stroke-width="1.6" stroke-dasharray="4 5"/>
+<text x="800.0" y="548" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#ff7ac8" text-anchor="middle" opacity="1">text bottleneck: a misheard letter</text>
+<text x="800.0" y="570" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#ff7ac8" text-anchor="middle" opacity="1">can propagate to every later step</text>
+<path d="M480 588V596H1470V588" fill="none" stroke="#9a90b5" stroke-width="1.5"/>
+<text x="1470" y="618" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="400" fill="#cfc6e2" text-anchor="end" opacity="1">three stages in a row: 1.5 to 2 s before the agent replies</text>
+<rect x="80" y="664" width="440" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="300.0" y="700.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Function tools</text>
+<text x="300.0" y="726.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">business facts, caller details</text>
+<text x="300.0" y="749.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">transfer to a human, end call</text>
+<rect x="580" y="664" width="440" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="800.0" y="700.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">After the call</text>
+<text x="800.0" y="726.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">transcript and AI summary</text>
+<text x="800.0" y="749.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">notification to the owner</text>
+<rect x="1080" y="664" width="440" height="104" rx="16" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+<text x="1300.0" y="700.5" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#f3eefb" text-anchor="middle" opacity="1">Data</text>
+<text x="1300.0" y="726.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">Postgres: tenants, calls,</text>
+<text x="1300.0" y="749.5" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="15" font-weight="400" fill="#cfc6e2" text-anchor="middle" opacity="1">messages, per-tenant prompts</text>
+<line x1="300.0" y1="634" x2="300.0" y2="658" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<line x1="800.0" y1="634" x2="800.0" y2="658" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<line x1="1028" y1="716.0" x2="1072" y2="716.0" stroke="#cfc6e2" stroke-width="2" marker-end="url(#head)"/>
+<rect x="80" y="796" width="440" height="74" rx="14" fill="#ff7ac8" fill-opacity="0.12" stroke="#ff7ac8" stroke-opacity="0.75" stroke-width="1.5"/>
+<text x="106" y="829" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f3eefb" text-anchor="start" opacity="1">1.5 to 2 s response</text>
+<text x="106" y="853" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="400" fill="#cfc6e2" text-anchor="start" opacity="1">delays add up across three models</text>
+<rect x="580" y="796" width="440" height="74" rx="14" fill="#ff7ac8" fill-opacity="0.12" stroke="#ff7ac8" stroke-opacity="0.75" stroke-width="1.5"/>
+<text x="606" y="829" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f3eefb" text-anchor="start" opacity="1">Errors propagate</text>
+<text x="606" y="853" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="400" fill="#cfc6e2" text-anchor="start" opacity="1">spelled emails need a dual capture</text>
+<rect x="1080" y="796" width="440" height="74" rx="14" fill="#7cb7ff" fill-opacity="0.12" stroke="#7cb7ff" stroke-opacity="0.75" stroke-width="1.5"/>
+<text x="1106" y="829" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f3eefb" text-anchor="start" opacity="1">Lower cost per call</text>
+<text x="1106" y="853" font-family="ui-monospace, 'JetBrains Mono', Consolas, Menlo, monospace" font-size="14.5" font-weight="400" fill="#cfc6e2" text-anchor="start" opacity="1">any voice, any model, swap one part</text>
+</svg>

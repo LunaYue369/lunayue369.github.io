@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OEM/ODM Quoting Agent · LangGraph human-in-the-loop quoting agent · Luna Yue</title>
+<meta name="description" content="Case study by Luna Yue: a multi-turn, human-in-the-loop LLM agent for OEM/ODM hardware quoting, built with LangGraph, RAG, long-term memory, FastAPI and PostgreSQL/pgvector. The LLM interprets and generates; code calculates every price.">
+<link rel="canonical" href="https://lunayue369.github.io/projects/oem-quote-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OEM/ODM Quoting Agent · Luna Yue">
+<meta property="og:description" content="A multi-turn, human-in-the-loop quoting agent for OEM/ODM hardware sales. LangGraph, RAG, rule-based pricing, FastAPI, PostgreSQL/pgvector, 1,220 tests.">
+<meta property="og:url" content="https://lunayue369.github.io/projects/oem-quote-agent.html">
+<meta property="og:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luna Yue, AI Engineer: agentic AI systems for business automation and real-time voice AI">
+<meta property="og:site_name" content="Luna Yue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lunayue369.github.io/assets/og-cover-v2.png">
+<meta name="theme-color" content="#07050f">
+<link rel="stylesheet" href="../style.css?v=41">
+</head>
+<body class="case">
+<div id="progress"></div>
+<div class="cloud pink c1" aria-hidden="true"></div>
+<div class="cloud violet c2" aria-hidden="true"></div>
+<div class="cloud violet c3" aria-hidden="true"></div>
+<div class="cloud pink c4" aria-hidden="true"></div>
+<div class="cloud pink c5" aria-hidden="true"></div>
+<div class="cloud violet c6" aria-hidden="true"></div>
+<div class="cloud pink c7" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="site">
+  <div class="wrap">
+    <a class="name" href="../">Luna Yue</a>
+    <nav aria-label="Sections">
+      <a href="../#about">About</a>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<nav class="case-nav" aria-label="On this page">
+  <div class="wrap">
+    <a class="all" href="../#work">All projects</a>
+    <a href="#overview">Overview</a><a href="#challenges">Challenges</a><a href="#architecture">Architecture</a><a href="#guardrails">Guardrails</a><a href="#learning">Learning</a><a href="#decisions">Decisions</a><a href="#impact">Impact</a><a href="#repo">Repository</a><a href="#stack">Tech stack</a>
+  </div>
+</nav>
+<div class="wrap narrow prose">
+
+  <section class="case-hero" id="overview">
+    <p class="kicker reveal"><span>Case study</span><span>Sales agent</span></p>
+    <h1 class="reveal">OEM/ODM <span class="grad">Quoting Agent</span></h1>
+    <p class="label reveal"><a href="#overview">Overview</a></p>
+
+    <h3 class="reveal">Context</h3>
+    <p class="reveal">OEM/ODM hardware pricing depends on product specifications, order quantity, customization, certifications, and target markets. Sales teams often need multiple rounds of clarification with customers and engineers before producing a quote, creating delays and inquiry drop-off.</p>
+
+    <h3 class="reveal">What I built</h3>
+    <p class="reveal">I designed and built a <strong>LangGraph</strong> quoting agent that automates <strong>multi-turn requirements clarification</strong> and <strong>quote generation</strong>. The system integrates <strong>RAG</strong>, <strong>human-in-the-loop workflows</strong>, feedback-driven <strong>long-term memory</strong>, and <strong>rule-based pricing</strong>, with a FastAPI backend, PostgreSQL/pgvector, a Next.js frontend, and AWS deployment.</p>
+
+    <h3 class="reveal">Outcome</h3>
+    <p class="reveal">Following production deployment, <strong>inquiry drop-off fell by 26%</strong>. All quoted prices are calculated by code, and the core agent is covered by 1,220 automated tests.</p>
+    <ul class="stats reveal">
+      <li><strong data-count="26" data-suffix="%">26%</strong>lower inquiry drop-off</li>
+      <li><strong data-count="100" data-suffix="%">100%</strong>code-calculated prices</li>
+      <li><strong data-count="3">3</strong>human-in-the-loop checkpoints</li>
+      <li><strong data-count="1220">1,220</strong>automated tests</li>
+    </ul>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/oem-quote-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="challenges">
+    <p class="label reveal"><a href="#challenges">Challenges &amp; solutions</a></p>
+    <h2 class="reveal">Engineering challenges and how the agent solves them</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Mixed input sources.</strong> Each inquiry combines the customer's original requirements with the salesperson's own suggestions and judgment, and the two may differ or conflict. <span class="fix"><b>Solution</b> The customer's message and the salesperson's notes are captured as separate inputs. When they disagree, the salesperson's instruction is applied as an explicit override.</span></li>
+      <li class="reveal"><strong>Incomplete and evolving requirements.</strong> Customers rarely provide every pricing-critical input upfront, such as product type, quantity, customization, certifications, and target markets, and they may revise any of them later. <span class="fix"><b>Solution</b> A multi-turn LangGraph workflow with dynamic gap analysis and conditional routing. After every reply it re-identifies the product type, re-extracts the requirements, and recomputes what is still missing, then asks only the questions that affect the price most.</span></li>
+      <li class="reveal"><strong>Complex pricing logic.</strong> Pricing varies by product, development route, volume, certifications, and market. An off-the-shelf model, a customized model, and a product developed from scratch each carry different tooling, engineering, and certification costs. <span class="fix"><b>Solution</b> Price lists and past quotes are structured into explicit pricing rules stored as data. The agent retrieves product knowledge and historical deals through RAG on pgvector, and a deterministic pricing engine calculates every price, including a margin-floor check.</span></li>
+      <li class="reveal"><strong>LLM hallucination.</strong> Unsupported requirements, fabricated options, or invented prices create commercial risk, because in B2B sales a quoted price is a commitment. <span class="fix"><b>Solution</b> Evidence-grounded extraction, constrained generation, runtime validation, and deterministic fallbacks. A missing input widens the quoted range, and a pricing rule without a parameter returns "needs a manual quote" instead of a guess.</span></li>
+      <li class="reveal"><strong>Traceability and reproducibility.</strong> Customers ask how a price was derived, and the final contract is drawn up from the quote history, so every quoted figure and revision must remain explainable. <span class="fix"><b>Solution</b> Every pricing parameter is linked to its source, and each quote version is stored with the requirements it was priced from and the version of the pricing knowledge. A revision creates a new version instead of overwriting the old one.</span></li>
+      <li class="reveal"><strong>Long-running conversations.</strong> Customer responses may arrive days after the initial inquiry. <span class="fix"><b>Solution</b> The graph pauses at three human-in-the-loop checkpoints and persists its state to PostgreSQL after every step, so a conversation resumes days later from the last persisted checkpoint.</span></li>
+    </ol>
+  </section>
+
+  <section id="architecture">
+    <p class="label reveal"><a href="#architecture">Architecture</a></p>
+    <h2 class="reveal">Stateful agent architecture</h2>
+    <p class="reveal">The agent is a LangGraph state graph with 28 nodes, 10 routers, and 3 human-in-the-loop checkpoints. PostgreSQL-backed state persistence supports long-running conversations and recovery from failed executions: a run resumes from the last persisted checkpoint. A renewable project-level lock prevents overlapping runs of the same conversation.</p>
+    <figure class="diagram reveal">
+      <svg viewBox="0 0 900 1040" role="img" aria-labelledby="dg-title dg-desc"><title id="dg-title">OEM/ODM Quoting Agent architecture</title><desc id="dg-desc">A LangGraph state graph. A language model picks the product type; if it is unclear the graph waits for a person. The model extracts answers with quoted evidence, code drops unsupported answers and ranks what is still missing. If there is not enough to quote, the model phrases the top questions and the graph waits for the salesperson, then runs again from the product type. Otherwise the model drafts options from the space code allows, code prices every option from the price list and pricing rules, the model summarizes the quote, and the graph waits for the salesperson. The reply is classified as a question, a change, an acceptance or an end. A reply email can be drafted on request from the saved state. Every step is checkpointed in PostgreSQL.</desc><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="n llm"><rect x="190" y="14" width="18" height="18" rx="5"/></g><text class="t" x="216" y="28">Language model</text><g class="n code"><rect x="360" y="14" width="18" height="18" rx="5"/></g><text class="t" x="386" y="28">Code and rules</text><g class="n human"><rect x="520" y="14" width="18" height="18" rx="5"/></g><text class="t" x="546" y="28">Waits for a person</text><g class="n data"><rect x="700" y="14" width="18" height="18" rx="5"/></g><text class="t" x="726" y="28">Data</text><g class="n data"><rect x="190" y="70" width="260" height="58" rx="14"/><text x="320" y="99" text-anchor="middle"><tspan x="320" dy="-0.25em">Customer message</tspan><tspan x="320" dy="1.25em">+ salesperson notes</tspan></text></g><g class="n llm"><rect x="190" y="160" width="260" height="58" rx="14"/><text x="320" y="189" text-anchor="middle"><tspan x="320" dy="0.35em">Pick the product type</tspan></text></g><g class="n llm"><rect x="190" y="250" width="260" height="58" rx="14"/><text x="320" y="279" text-anchor="middle"><tspan x="320" dy="-0.25em">Extract answers,</tspan><tspan x="320" dy="1.25em">each with quoted evidence</tspan></text></g><g class="n code"><rect x="190" y="340" width="260" height="58" rx="14"/><text x="320" y="369" text-anchor="middle"><tspan x="320" dy="-0.25em">Drop unsupported answers,</tspan><tspan x="320" dy="1.25em">rank what is still missing</tspan></text></g><g class="n gate"><rect x="190" y="430" width="260" height="58" rx="14"/><text x="320" y="459" text-anchor="middle"><tspan x="320" dy="0.35em">Enough to quote?</tspan></text></g><g class="n llm"><rect x="190" y="520" width="260" height="58" rx="14"/><text x="320" y="549" text-anchor="middle"><tspan x="320" dy="-0.25em">Draft options from the</tspan><tspan x="320" dy="1.25em">space code allows</tspan></text></g><g class="n code"><rect x="190" y="610" width="260" height="58" rx="14"/><text x="320" y="639" text-anchor="middle"><tspan x="320" dy="-0.25em">Price every option:</tspan><tspan x="320" dy="1.25em">price list + pricing rules</tspan></text></g><g class="n llm"><rect x="190" y="700" width="260" height="58" rx="14"/><text x="320" y="729" text-anchor="middle"><tspan x="320" dy="-0.25em">Summarize the quote;</tspan><tspan x="320" dy="1.25em">prices stay on the quote card</tspan></text></g><g class="n human"><rect x="190" y="790" width="260" height="58" rx="14"/><text x="320" y="819" text-anchor="middle"><tspan x="320" dy="-0.25em">⏸ Quote shown,</tspan><tspan x="320" dy="1.25em">salesperson responds</tspan></text></g><g class="n llm"><rect x="190" y="880" width="260" height="58" rx="14"/><text x="320" y="909" text-anchor="middle"><tspan x="320" dy="-0.25em">Classify the reply: question,</tspan><tspan x="320" dy="1.25em">change, accept or end</tspan></text></g><path class="a " d="M320 128 V156" marker-end="url(#tip)"/><path class="a " d="M320 218 V246" marker-end="url(#tip)"/><path class="a " d="M320 308 V336" marker-end="url(#tip)"/><path class="a " d="M320 398 V426" marker-end="url(#tip)"/><path class="a " d="M320 488 V516" marker-end="url(#tip)"/><path class="a " d="M320 578 V606" marker-end="url(#tip)"/><path class="a " d="M320 668 V696" marker-end="url(#tip)"/><path class="a " d="M320 758 V786" marker-end="url(#tip)"/><path class="a " d="M320 848 V876" marker-end="url(#tip)"/><text class="t" x="330" y="510" text-anchor="start">yes</text><g class="n human"><rect x="580" y="160" width="260" height="58" rx="14"/><text x="710" y="189" text-anchor="middle"><tspan x="710" dy="-0.25em">⏸ Ask what the</tspan><tspan x="710" dy="1.25em">customer wants to build</tspan></text></g><path class="a " d="M450 172 H576" marker-end="url(#tip)"/><path class="a " d="M580 190 H454" marker-end="url(#tip)"/><text class="t" x="515" y="165" text-anchor="middle">unclear</text><g class="n llm"><rect x="580" y="430" width="260" height="58" rx="14"/><text x="710" y="459" text-anchor="middle"><tspan x="710" dy="0.35em">Phrase the top questions</tspan></text></g><g class="n human"><rect x="580" y="250" width="260" height="58" rx="14"/><text x="710" y="279" text-anchor="middle"><tspan x="710" dy="0.35em">⏸ Salesperson answers</tspan></text></g><path class="a " d="M450 459 H576" marker-end="url(#tip)"/><text class="t" x="515" y="451" text-anchor="middle">no</text><path class="a " d="M710 430 V312" marker-end="url(#tip)"/><path class="a " d="M580 279 H515 V208 H454" marker-end="url(#tip)"/><g class="n data"><rect x="580" y="610" width="260" height="58" rx="14"/><text x="710" y="639" text-anchor="middle"><tspan x="710" dy="-0.25em">Knowledge files: catalog,</tspan><tspan x="710" dy="1.25em">price tiers, pricing rules</tspan></text></g><path class="a " d="M580 639 H454" marker-end="url(#tip)"/><g class="n both"><rect x="580" y="790" width="260" height="58" rx="14"/><text x="710" y="819" text-anchor="middle"><tspan x="710" dy="-0.25em">Reply email, on request:</tspan><tspan x="710" dy="1.25em">model writes, code checks numbers</tspan></text></g><path class="a loop" d="M450 819 H576" marker-end="url(#tip)"/><path class="a loop" d="M190 909 H110 V189 H186" marker-end="url(#tip)"/><text class="t" x="96" y="549" text-anchor="middle" transform="rotate(-90 96 549)">change: run again from the product type</text><path class="a " d="M190 894 H150 V819 H186" marker-end="url(#tip)"/><text class="t" x="160" y="854" text-anchor="start">question:</text><text class="t" x="160" y="870" text-anchor="start">answer</text><g class="n data"><rect x="580" y="880" width="260" height="58" rx="14"/><text x="710" y="909" text-anchor="middle"><tspan x="710" dy="-0.25em">Accept or end:</tspan><tspan x="710" dy="1.25em">confirm and close</tspan></text></g><path class="a " d="M450 909 H576" marker-end="url(#tip)"/><g class="n store"><rect x="60" y="970" width="780" height="50" rx="14"/><text x="450" y="995" text-anchor="middle" dy="0.35em">PostgreSQL checkpoint after every step: pause, resume later, recover from the last checkpoint</text></g></svg>
+      <figcaption>A simplified view of the 28-node graph: pink steps are the language model, blue steps are code and rules, violet steps pause for a person.</figcaption>
+    </figure>
+    <h3 class="reveal">Step by step</h3>
+    <ol class="timeline">
+      <li>The salesperson pastes the customer's message, plus their own notes in a separate field.</li>
+      <li>The model picks the product type. If it cannot tell, the agent asks what the customer wants to build. <span class="wait">⏸ waits for a human</span></li>
+      <li>The model extracts answers, each with a quote from the message as evidence. Code discards anything unsupported.</li>
+      <li>Code computes what is still missing, ranked by how much each field moves the price.</li>
+      <li>If too much is missing, the agent asks the top questions, then runs again from step 2 with the reply. <span class="wait">⏸ waits for a human</span></li>
+      <li>Once there is enough, the model drafts options from a set of models and assumptions that code allows.</li>
+      <li>Code prices every option: tiered list price, branding, tooling, certification, rush surcharge, margin check.</li>
+      <li>The quote is shown. Feedback is classified as a question, a change, an acceptance or a goodbye. <span class="wait">⏸ waits for a human</span></li>
+    </ol>
+  </section>
+
+  <section id="guardrails">
+    <p class="label reveal"><a href="#guardrails">Hallucination guardrails</a></p>
+    <h2 class="reveal">Nine guardrails for a production LLM</h2>
+    <p class="reveal">The LLM interprets and generates. Code constrains, validates, and calculates. Humans retain control over commercial commitments.</p>
+    <ul class="roles reveal">
+      <li><strong>LLM, interpretation:</strong> classification, extraction, option selection, and natural language.</li>
+      <li><strong>Code, deterministic control:</strong> validation, pricing, gap analysis, and routing.</li>
+      <li><strong>Human, business oversight:</strong> clarification, review, revisions, and commitments.</li>
+    </ul>
+    <ol class="num">
+      <li class="reveal"><strong>Schema-constrained outputs.</strong> Every LLM call must return JSON that matches a JSON Schema. Field keys, option IDs, and feedback types are restricted to predefined values.</li>
+      <li class="reveal"><strong>Evidence-grounded extraction.</strong> Every extracted requirement must cite source text that appears word for word in the conversation. Unsupported outputs are rejected.</li>
+      <li class="reveal"><strong>Constrained option generation.</strong> Code enumerates the valid base models and assumptions, then validates every LLM selection against the product specification.</li>
+      <li class="reveal"><strong>Numeric allow-lists.</strong> Any generated figure that cannot be traced to the conversation, the quote, or the knowledge base fails validation.</li>
+      <li class="reveal"><strong>Deterministic pricing.</strong> Code calculates all unit prices, fees, ranges, and totals, and inserts the prices into the reply email.</li>
+      <li class="reveal"><strong>Deterministic gap analysis.</strong> Business rules, not LLM judgment, determine which requirements are missing and which questions to ask first. The LLM only words the questions.</li>
+      <li class="reveal"><strong>Catalog validation.</strong> Model references are resolved against the product catalog by code, which prevents unsupported product selections.</li>
+      <li class="reveal"><strong>Retry and fallback.</strong> Each LLM step validates its output, retries once with the specific errors, and uses a deterministic fallback when validation still fails.</li>
+      <li class="reveal"><strong>Source traceability.</strong> Every pricing parameter is linked to its source document, and automated tests verify each cited excerpt.</li>
+    </ol>
+    <h3 class="reveal">Guardrails at each step</h3>
+      <div class="table-scroll reveal">
+        <table>
+          <thead>
+            <tr><th>Step</th><th>Owner</th><th>Guardrail</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Identify the product type and extract requirements</td><td><span class="who llm">LLM</span></td><td>Every answer must quote text that appears in the conversation; unsupported answers are discarded</td></tr>
+            <tr><td>Determine what is missing and what to ask</td><td><span class="who code">Code</span></td><td>Computed deterministically from the required fields of the product type</td></tr>
+            <tr><td>Word the questions and answers</td><td><span class="who llm">LLM</span></td><td>Code validates the field keys, the language and that no number was introduced; one retry, then a fixed template</td></tr>
+            <tr><td>Propose quote options</td><td><span class="who llm">LLM</span></td><td>Selects only from an option space enumerated by code; every selection is validated</td></tr>
+            <tr><td>Calculate unit prices, fees, ranges and totals</td><td><span class="who code">Code</span></td><td>Looked up from the price list and calculated by the pricing rules</td></tr>
+            <tr><td>Draft the reply email</td><td><span class="who llm">LLM</span> + <span class="who code">Code</span></td><td>The LLM writes the prose and code inserts the prices; every figure and name must come from the quote or the conversation</td></tr>
+          </tbody>
+        </table>
+      </div>
+  </section>
+
+  <section id="learning">
+    <p class="label reveal"><a href="#learning">Feedback-driven learning</a></p>
+    <h2 class="reveal">Long-term memory with human-approved updates</h2>
+    <p class="reveal">Historical quotes and deal outcomes inform future retrieval and pricing recommendations. When a closed deal reveals a discrepancy with the quote, the system proposes a pricing-rule update for human approval rather than modifying production pricing autonomously.</p>
+  </section>
+
+  <section id="decisions">
+    <p class="label reveal"><a href="#decisions">Design decisions</a></p>
+    <h2 class="reveal">Decisions and trade-offs</h2>
+    <ol class="num">
+      <li class="reveal"><strong>State graph over linear chains.</strong> Quoting loops between asking, waiting for a person, and re-pricing. LangGraph adds orchestration complexity and more structure to design up front, but it enables conditional routing, resumable execution, and isolated node testing.</li>
+      <li class="reveal"><strong>Deterministic pricing over LLM pricing.</strong> Pricing rules require maintenance, but they provide traceable, reproducible calculations that do not rely on model-generated prices.</li>
+      <li class="reveal"><strong>Constrained generation over free generation.</strong> Code enumerates the valid option space, and the JSON Schema only allows values from it. Restricting the model's output space reduces flexibility, but it improves reliability and makes systematic validation possible.</li>
+      <li class="reveal"><strong>Data-driven architecture over product-specific code.</strong> Product types, questionnaires, price lists, and pricing rules are stored as data, separate from the orchestration logic. Supporting a new product line means editing the knowledge files, not the graph.</li>
+      <li class="reveal"><strong>Human oversight over full autonomy.</strong> Human checkpoints introduce interaction overhead, but they preserve control over pricing exceptions and commercial commitments. The agent explains how a price was calculated; requests for discounts, lead times, or payment terms are routed to an engineer.</li>
+    </ol>
+  </section>
+
+  <section id="impact">
+    <p class="label reveal"><a href="#impact">Impact &amp; reliability</a></p>
+    <h2 class="reveal">Business impact, pricing reliability, engineering quality</h2>
+    <ol class="num">
+      <li class="reveal"><strong>Business impact: 26% lower inquiry drop-off.</strong> Inquiry drop-off fell following production deployment. Requirements clarification and quote generation, which previously took rounds of email between sales, engineering, and the customer, are automated in one multi-turn conversation.</li>
+      <li class="reveal"><strong>Pricing reliability: 100% code-calculated prices.</strong> Every quoted price is calculated from structured pricing data and explicit business rules, rather than generated by the LLM.</li>
+      <li class="reveal"><strong>Engineering quality: 1,220 automated tests.</strong> Offline tests with mocked LLM responses cover graph execution, pricing logic, and output validators, and run in under one minute.</li>
+    </ol>
+  </section>
+
+  <section id="repo">
+    <p class="label reveal"><a href="#repo">Public repository</a></p>
+    <h2 class="reveal">Public repository and production system</h2>
+    <p class="reveal">The public repository demonstrates the core agent architecture using synthetic data in a different product domain. The production system extends this architecture with proprietary business knowledge, RAG, long-term memory, and a full-stack web application deployed on AWS.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Public repository, the core agent implementation:</strong> LangGraph orchestration, synthetic product data, deterministic pricing, validation guardrails, and automated tests.</li>
+      <li class="reveal"><strong>Production system, deployed on AWS:</strong> real business workflows, RAG over product knowledge and historical deals, long-term memory, human-approved learning, and the Next.js web application.</li>
+    </ol>
+    <h3 class="reveal">Run the public version</h3>
+    <p class="reveal">The public repository runs on a synthetic sample catalog: two product types plus a fallback type, and 27 models across three price lists. It needs Python 3.10+, a PostgreSQL database and an OpenAI API key.</p>
+    <ol class="num">
+      <li class="reveal"><strong>Clone and install.</strong> Clone the repository and run <code>pip install -r requirements.txt -r requirements-dev.txt</code>.</li>
+      <li class="reveal"><strong>Run the tests.</strong> <code>pytest</code> runs all 1,220 tests offline in under a minute. No API key or database is needed.</li>
+      <li class="reveal"><strong>Configure.</strong> Copy <code>.env.example</code> to <code>.env</code> and add the database URL and the OpenAI API key.</li>
+      <li class="reveal"><strong>Create the tables.</strong> Apply the SQL files in <code>persistence/migrations/</code> in order, then <code>persistence/langgraph_checkpoint_tables.sql</code>.</li>
+      <li class="reveal"><strong>Start the app.</strong> <code>uvicorn api.app:app --reload</code> starts the API and the chat page.</li>
+    </ol>
+    <p class="cta reveal">
+      <a class="btn" href="https://github.com/LunaYue369/oem-quote-agent">View the code on GitHub</a>
+    </p>
+  </section>
+
+  <section id="stack">
+    <p class="label reveal"><a href="#stack">Tech stack</a></p>
+    <h2 class="reveal">Built with</h2>
+    <ol class="num">
+      <li class="reveal"><strong>AI &amp; Agents:</strong> LangGraph (state graph, conditional routing, human-in-the-loop interrupts, checkpointing), RAG, long-term memory, OpenAI API with structured outputs (JSON Schema), prompt engineering, output validation with retry and deterministic fallback</li>
+      <li class="reveal"><strong>Programming:</strong> Python, SQL</li>
+      <li class="reveal"><strong>Backend &amp; APIs:</strong> FastAPI, REST APIs, Pydantic, Server-Sent Events</li>
+      <li class="reveal"><strong>Database:</strong> PostgreSQL, pgvector, SQL migrations, YAML-driven knowledge base</li>
+      <li class="reveal"><strong>Cloud &amp; DevOps:</strong> AWS, Git</li>
+      <li class="reveal"><strong>Frontend:</strong> Next.js</li>
+      <li class="reveal"><strong>Testing:</strong> pytest, 1,220 offline tests with mocked LLM responses</li>
+    </ol>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">Luna Yue · AI Engineer · luna369yue@gmail.com</div>
+</footer>
+
+<script src="../site.js?v=41" defer></script>
+</body>
+</html>
